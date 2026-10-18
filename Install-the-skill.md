@@ -7,7 +7,7 @@ It needs no repository checkout, no Python and no knowledge of any other project
 ## 1. Claude Code plugin marketplace
 
 ```
-/plugin marketplace add JoshuaMathias/evolvable-structure
+/plugin marketplace add https://github.com/JoshuaMathias/evolvable-structure
 /plugin install evolvable-structure@esoi
 ```
 
