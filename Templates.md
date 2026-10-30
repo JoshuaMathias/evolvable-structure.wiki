@@ -5,8 +5,9 @@ intent template in the author's `SKILL.md`; the questions are his words. To chan
 
 | File | Use it to |
 |---|---|
-| [problem.md](Template-Problem), [ideal.md](Template-Ideal), [solution.md](Template-Solution), [implementation.md](Template-Implementation), [metric.md](Template-Metric) | Write one record of that type |
-| [overall-solution-network.md](Template-Overall-solution-network) | Write a repository's overall solution network |
+| [intent.md](Template-Intent), [problem.md](Template-Problem), [ideal.md](Template-Ideal), [solution.md](Template-Solution), [implementation.md](Template-Implementation), [metric.md](Template-Metric) | Write one record of that type (the intent template is the intent's own record) |
+| [intent-layout.md](Template-The-intent-folder) | Lay out an intent as a folder, with sub-intents as subfolders |
+| [overall-solution-network.md](Overall-solution-network-template) | Legacy two-level layout only: write a repository's overall solution network |
 | [repository-standard.md](Template-The-standard-for-applying-ESOI-in-this-repository) | Start the standard for how your repository applies ESOI |
 | [review-sheet.md](Review-sheet-layout) | Lay the records out as a spreadsheet for review |
 | [metric-run-policy.md](Template-When-metrics-are-run) | Record when your metrics are run, who approves the spend, and when a result is stale |

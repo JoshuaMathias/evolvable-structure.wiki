@@ -1,6 +1,6 @@
 # When metrics are run (policy template)
 
-A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, scoped purpose, record), so it lives in the solution that governs the metrics.
+A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, disadvantages), so it lives in the solution that governs the metrics.
 
 Read [when-metrics-are-run.md](When-metrics-are-run) first.
 
@@ -20,25 +20,43 @@ For this policy: Name the policy after what it governs, for example "when this r
 
 <!-- your answer -->
 
-### Scoped purpose
+### Description
 
-_What types of use cases could the solution be used for? What type of use cases is the solution intentionally avoiding?_
+_What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)_
+
+<!-- your answer -->
+
+### Purpose
+
+_An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant._
 
 For this policy: Which Metric records it governs, and which runs it deliberately leaves out (paid runs, say).
 
 <!-- your answer -->
 
-### Goals
+### Approach
 
-_What are the solution's measureable goals?_
+_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded like a responsibility)._
 
-For this policy: How current results must be and what a run may cost, as measurable targets. Keep numbers out of prose: put budgets in the table below.
+<!-- your answer -->
+
+### Out of scope
+
+_What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)_
+
+<!-- your answer -->
+
+### Milestones
+
+_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+
+For this policy: The policy's priorities in order, each a value of a metric, such as the share of metrics with a result at the current commit. A milestone may carry an end condition (when it stops being a priority and is archived) and a target completion time (when it is planned to be reached); they are separate, and each is written only when it is known. A budget shared by many intents is specified once in its own intent, not as a milestone here.
 
 <!-- your answer -->
 
 ### Knowledge
 
-_What knowledge informs the solution's definition or implementations?_
+_What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
 
 For this policy: What informed it: how noisy the metrics are, what a run costs, how fast the measured code changes, how often the models or prices behind a metric change.
 
@@ -46,9 +64,15 @@ For this policy: What informed it: how noisy the metrics are, what a run costs, 
 
 ### Measures of success
 
-_What would indicate the solution is successful?_
+_What would indicate the solution is successful? Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics._
 
 For this policy: How you would know the policy works: decisions backed by current results, spend inside the budget, no stale result found late.
+
+<!-- your answer -->
+
+### Tags
+
+_What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case._
 
 <!-- your answer -->
 
@@ -124,7 +148,7 @@ One row per Metric record the policy governs, in the repository's own records (t
 - On the policy's solution record, list the governed metrics in `governs_metric_ids`.
 - On each governed Metric record, name the policy in `run_policy_ids`. The two must agree.
 - Give the policy's own solution a Metric (copy [metric.md](Template-Metric)): for example the share of decisions that were backed by a current result, and the spend per decision.
-- If the repository has an overall solution network, link the policy to it with `parent_problem_ids`, `parent_ideal_ids` and `overall_solution_ids`.
+- Link the policy's problems and ideals to the intent's own with `parent_problem_ids` and `parent_ideal_ids` where they elaborate one.
 
 ---
 *Generated from [docs/templates/metric-run-policy.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/metric-run-policy.md) in the repository. Edit it there: changes made on the wiki are replaced.*

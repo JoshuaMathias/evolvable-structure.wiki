@@ -1,0 +1,34 @@
+# Intent (template)
+
+> In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
+
+Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
+
+## Id
+
+<!-- the record's id -->
+
+## Name
+
+_What is a specific phrase which distinguishes the topic of the intent from other intents?_
+
+<!-- your answer -->
+
+## Vision statement
+
+_What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used._
+
+<!-- your answer -->
+
+## Opportunities
+
+_What are potentials inspired by this intent?_
+
+<!-- your answer -->
+
+## What it is not
+
+A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
+
+---
+*Generated from [docs/templates/intent.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/intent.md) in the repository. Edit it there: changes made on the wiki are replaced.*

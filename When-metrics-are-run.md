@@ -4,7 +4,7 @@ A Metric is what gets run. A set of cases, a scorer and a harness are only how a
 a metric costs time and sometimes money, and a result is only worth deciding from while it is current. So *when* each metric
 is run is a design question with the same shape as any other: it is a solution, with a problem, ideals, alternative
 implementations and a metric of its own. This page writes it that way, using the records described in
-[intent-types.md](The-five-intent-types); the questions each record must answer are in [the templates](Templates), in the
+[intent-types.md](Intents-and-the-five-specification-types); the questions each record must answer are in [the templates](Templates), in the
 author's words, and are not repeated here. A fill-in version for your own repository is
 [metric-run-policy.md](Template-When-metrics-are-run).
 
@@ -39,6 +39,10 @@ A metric whose implementations call no paid service and touch no live system can
 cases change: before committing, and again in continuous integration. It is cheap, deterministic, and it is what keeps the
 structure honest. Run the part that covers what you changed, not everything, while you work; run all of it before you rely
 on the result.
+
+An offline arm that counts the calls of a deterministic stand-in for a model declares itself (`SIMULATED = True`) so that it is
+run with the offline arms. Its cost is then known to be zero; a missing price alone never makes an arm free, and never makes it
+paid.
 
 ### Results are recorded on committed code
 

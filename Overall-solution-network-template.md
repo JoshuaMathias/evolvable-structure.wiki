@@ -1,0 +1,68 @@
+# Overall solution network (template, legacy layout)
+
+This is the legacy two-level layout. New work uses [the intent layout](Template-The-intent-folder); to move an existing repository, follow [the migration guide](Migrate-a-two-level-layout-to-intents).
+
+Every repository writes one overall network: why it exists, what it should become, what it is defined to do, the alternatives to it, and how to tell whether it succeeds. Everything practical in the repository (each detailed solution, each module) implements a part of it, and each detailed record links up to it with `parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` or `parent_metric_ids`.
+
+Write each item as a heading with the id and a short title, then one bullet per field, in the template's own words. Keep ids short and stable so records can link to them.
+
+## Problems
+
+### P1 Short title
+- **What is the problem?** <!-- Problem -->
+- **Who or what type of person has the problem?** <!-- Who has it -->
+- **Why does this problem matter?** <!-- Why it matters -->
+- **Why is the problem hard to resolve?** <!-- Why hard -->
+- **What solutions or workarounds already attempt to address the problem?** <!-- Existing attempts -->
+- **Addressed by:** <!-- solution ids -->  **Opposed by:** <!-- ideal ids -->
+
+## Ideals
+
+### I1 Short title
+- **What's a combined noun with adjective that represents the ideal's direction of interest?** <!-- Name -->
+- **What does this ideal ask for?** <!-- Principle -->
+- **Describe what it would be like to experience this ideal.** <!-- State description -->
+- **How would you know this ideal is reached?** <!-- Hints of measurement -->
+- **Opposes:** <!-- problem ids -->
+
+## The overall solution and its areas
+
+### S1 Short title
+- **What's a name that describes the type of solution it is?** <!-- Name -->
+- **What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions)** <!-- Description -->
+- **An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant.** <!-- Purpose -->
+- **An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded like a responsibility).** <!-- Approach -->
+- **What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope)** <!-- Out of scope -->
+- **What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed.** <!-- Milestones -->
+- **What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations.** <!-- Knowledge -->
+- **What would indicate the solution is successful? Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics.** <!-- Measures of success -->
+- **What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case.** <!-- Tags -->
+- **Parameters** <!-- Parameters -->
+- **Inputs** <!-- Inputs -->
+- **Outputs** <!-- Outputs -->
+- **Effects (other than outputs)** <!-- Effects -->
+- **Other information on when and how to use the solution** <!-- Usage notes -->
+- **Addresses:** <!-- problem ids -->  **Pursues:** <!-- ideal ids -->
+
+## Alternatives (implementations of the overall solution)
+
+### A1 Short title
+- **What's a name that distinguishes this implementation from other alternatives?** <!-- Name -->
+- **What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)** <!-- Description -->
+- **Advantages** <!-- Advantages -->
+- **Disadvantages** <!-- Disadvantages -->
+- **Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness.** <!-- Dependencies -->
+- **Implements:** <!-- solution id -->
+
+## Top metrics
+
+### M1 Short title
+- **What's a name that clarifies what is being measured?** <!-- Name -->
+- **A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure.** <!-- Purpose -->
+- **What is recorded as the metric to compare implementations?** <!-- Record -->
+- **What can the metric not see, or what could it reward wrongly?** <!-- Disadvantages -->
+- **If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next scale, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metric parameters are the same across items, then the next item is not run.** <!-- Cascading conditionals -->
+- **Measures:** <!-- solution ids -->
+
+---
+*Generated from [docs/templates/overall-solution-network.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/overall-solution-network.md) in the repository. Edit it there: changes made on the wiki are replaced.*

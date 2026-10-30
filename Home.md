@@ -17,12 +17,20 @@ a team process, a personal schedule.
 
 ## Understand it
 
-- [The five intent types](The-five-intent-types): problems, ideals, solutions, implementations and metrics.
+- [Intents and the five specification types](Intents-and-the-five-specification-types): an intent as the container; problems, ideals,
+  solutions, implementations and metrics.
 - [How the records connect](How-the-records-connect)
-- [The overall network and the detailed records](The-overall-network-and-the-detailed-records)
-- [When to split a solution into sub-solutions](When-to-split-a-solution-into-sub-solutions)
+- [Intents and sub-intents](Intents-and-sub-intents): the hierarchy, and the legacy two-level layout.
+- [When to create a sub-intent](When-to-create-a-sub-intent)
+- [The local ESOI index](The-local-ESOI-index): where ESOI is applied on a machine.
+- [Finding the specifications a new use case needs](Finding-the-specifications-a-new-use-case-needs): the specification index, tiers, and what a system on top adds.
 - [Choosing by metric](Choosing-by-metric)
+- [A metric must be meaningfully real](A-metric-must-be-meaningfully-real): no scripted stand-ins; creative and limited measures are fine, fake ones are not (rule S31).
+- [Declare, call, measure, promote](Declare): the graceful way to declare alternatives in code and let the metric pick.
 - [When metrics are run](When-metrics-are-run): when to run each metric and who approves the spend.
+- [Depend on other solutions by name](Depend-on-other-solutions-by-name): why one solution needs another by name, not by import.
+- [What belongs in the library and what stays in an application](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application): the test, with a table.
+- [Versioning](Versioning): the package version, the skill and template stamp, and the template version a repository records (rule S34).
 
 ## Where it applies
 
@@ -34,7 +42,7 @@ a team process, a personal schedule.
 - [All templates](Templates): what each one is for.
 - [Problem](Template-Problem), [Ideal](Template-Ideal), [Solution](Template-Solution),
   [Implementation](Template-Implementation) and [Metric](Template-Metric)
-- [Overall solution network](Template-Overall-solution-network)
+- [Intent](Template-Intent)
 - [Repository standard](Template-The-standard-for-applying-ESOI-in-this-repository)
 - [Review sheet layout](Review-sheet-layout)
 - [Metric run policy](Template-When-metrics-are-run)
@@ -43,7 +51,11 @@ a team process, a personal schedule.
 
 - [Apply ESOI by hand](Apply-ESOI-by-hand)
 - [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
+- [Migrate to intents](Migrate-a-two-level-layout-to-intents): from the two-level overall layout.
 - [Install the skill](Install-the-skill): give an AI agent the principles.
+- [Assemble the parts of a program by name](Assemble-the-parts-of-a-program-by-name): resolve, build in dependency order, fail early.
+- [Keep a metric's value before and after a piece of work](Keep-a-metrics-value-before-and-after-a-piece-of-work): find the slice of the specification, read the metric twice, keep the rows.
+- [Measure an implementation per circumstance](Measure-an-implementation-per-circumstance): circumstances, variants, slice rows, and how to read a slice verdict as a proposal.
 
 ## Background
 

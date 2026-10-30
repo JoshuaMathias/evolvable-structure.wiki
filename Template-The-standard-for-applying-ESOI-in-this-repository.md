@@ -4,12 +4,20 @@ One solution id names every part of one idea. Nothing in the repository exists o
 not done until a recorded run says how well it works. This page is enough to add a solution; the numbered rules that
 enforce it are a reference.
 
-## Two levels
+## Intents
 
-- **The overall solution network** (write this first): the repository's problems, ideals, overall solution, its
-  alternatives and top metrics. Folder: <!-- path -->.
-- **The detailed records**: one solution per part, with its implementations and a metric. Each names the part of the
-  overall network it serves with `parent_problem_ids`, `parent_ideal_ids`, `overall_solution_ids` or `parent_metric_ids`.
+- **The top intent** (write this first): why the project exists, in its own words: `intent.csv` with its name and
+  vision statement, then its problems, ideals, metrics and solutions. It has a single top solution, which the
+  project's other solutions serve through its implementation (`uses_solution_ids`). The evolvable structure the
+  project applies is one of those other solutions, not the top. The top intent need not sit in the top folder. The
+  folder that holds it: <!-- path -->.
+- **Sub-intents**: a subfolder named by its `intent_id`, with its own `intent.csv`, only where it brings insights on
+  opportunities that do not emerge directly from the parent intent or the solution it implements. It arises as an
+  implementation of a solution in the parent intent and says which in `implements`.
+- **Solutions** are recorded in the intent they serve; an implementation that builds on solutions of other intents lists
+  them in `uses_solution_ids`.
+- **Folders** are how this layout carries intents: it is the selected implementation of the `intent-registry` solution,
+  and its rival, records kept beside the code they describe, stays a listed alternative.
 
 ## The shape of one solution
 
@@ -43,6 +51,16 @@ Generated from the intent template by `esoi template sync`; the records in the s
 folder carry exactly these columns (a `Specify:` field is required, an interface field is optional and
 meant for a solution that is technology).
 
+**Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
+
+| Column | Required | Question |
+|---|---|---|
+| `name` | yes | What is a specific phrase which distinguishes the topic of the intent from other intents? |
+| `vision_statement` | yes | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. |
+| `opportunities` | yes | What are potentials inspired by this intent? |
+
+What it is not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
+
 **Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
 
 | Column | Required | Question |
@@ -51,21 +69,25 @@ meant for a solution that is technology).
 | `who_has_it` | yes | Who or what type of person has the problem? |
 | `why_it_matters` | yes | Why does this problem matter? |
 | `why_hard` | yes | Why is the problem hard to resolve? |
-| `existing_attempts` | yes | What solutions or workarounds already attempt to address the prompt? |
+| `existing_attempts` | yes | What solutions or workarounds already attempt to address the problem? |
 
 What it is not: A decision, task, recommendation, or component, but all of these can *have* problems.
 
 Connects to: Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
 
-**Solution**: A definition of how one or more problems can be addressed to fulfill the intent.
+**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that describes the type of solution it is? |
-| `scoped_purpose` | yes | What types of use cases could the solution be used for? What type of use cases is the solution intentionally avoiding? |
-| `goals` | yes | What are the solution's measureable goals? |
-| `knowledge` | yes | What knowledge informs the solution's definition or implementations? |
-| `measures_of_success` | yes | What would indicate the solution is successful? |
+| `description` | yes | What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions) |
+| `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. |
+| `approach` | yes | An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded like a responsibility). |
+| `out_of_scope` | no | What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope) |
+| `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
+| `knowledge` | no | What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. |
+| `measures_of_success` | yes | What would indicate the solution is successful? Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. |
+| `tags` | no | What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case. |
 | `parameters` | no | Parameters |
 | `inputs` | no | Inputs |
 | `outputs` | no | Outputs |
@@ -74,18 +96,19 @@ Connects to: Ideals that oppose at least one aspect of the problem, Solutions th
 
 What it is not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
 
-Connects to: Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses,
+Connects to: Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
 
 **Implementation**: The built structure which carries out its associated solution; also known as an alternative.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that distinguishes this implementation from other alternatives? |
-| `description` | yes | How does the implementation achieve the goals of its solution's definition? |
+| `description` | yes | What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations) |
 | `advantages` | yes | Advantages |
 | `disadvantages` | yes | Disadvantages |
+| `dependencies` | no | Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness. |
 
-What it is not: What endusers of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solution's will define interfaces.
+What it is not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
 
 **Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect.
 
@@ -100,13 +123,15 @@ What it is not: A practical metric or solution, or technology.
 
 Connects to: Problems the ideal opposes.
 
-**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions).
+**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that clarifies what is being measured? |
-| `scoped_purpose` | yes | What does this metric attempt to measure? |
+| `purpose` | yes | A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. |
 | `record` | yes | What is recorded as the metric to compare implementations? |
+| `disadvantages` | no | What can the metric not see, or what could it reward wrongly? |
+| `cascading_conditionals` | no | If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next scale, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metric parameters are the same across items, then the next item is not run. |
 
 <!-- esoi-template:end -->
 

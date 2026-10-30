@@ -27,10 +27,14 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 |---|---|
 | `solution_id` | key |
 | `name` | generated |
-| `scoped_purpose` | generated |
-| `goals` | generated |
+| `description` | generated |
+| `purpose` | generated |
+| `approach` | generated |
+| `out_of_scope` | generated |
+| `milestones` | generated |
 | `knowledge` | generated |
 | `measures_of_success` | generated |
+| `tags` | generated |
 | `parameters` | generated |
 | `inputs` | generated |
 | `outputs` | generated |
@@ -40,10 +44,9 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `ideal_ids` | generated |
 | `metric_ids` | generated |
 | `implementation_ids` | generated |
-| `port` | generated |
+| `interface_name` | generated |
 | `selected_implementation_id` | generated |
-| `selected_by` | generated |
-| `metric_kind` | generated |
+| `authoritative_metric_id` | generated |
 | `verdict` | generated |
 | `verdict_detail` | generated |
 | `component_ids` | generated |
@@ -59,7 +62,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 |---|---|
 | `implementation_id` | key |
 | `solution_id` | generated |
-| `path` | generated |
+| `filepath` | generated |
 | `name` | generated |
 | `description` | generated |
 | `advantages` | generated |
@@ -100,14 +103,13 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 |---|---|
 | `metric_id` | key |
 | `name` | generated |
-| `scoped_purpose` | generated |
+| `purpose` | generated |
 | `record` | generated |
+| `disadvantages` | generated |
+| `cascading_conditionals` | generated |
 | `solution_ids` | generated |
 | `command` | generated |
-| `kind` | generated |
 | `latest_result` | generated |
-| `gap` | generated |
-| `action` | generated |
 | `auto_status` | generated |
 | `tracking_status` | reviewer |
 | `tracking_owner` | reviewer |

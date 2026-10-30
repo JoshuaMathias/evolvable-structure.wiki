@@ -1,9 +1,12 @@
 # ESOI applied to AI behaviour
 
 The author's skill says it is not only for code: its description names "general improvements to how AI behaves, builds,
-and implements business offerings to reflect Joshua's principles". Applying ESOI to an AI agent's behaviour is therefore a
-sub-solution of ESOI itself, with the same five record types. This page says how each part maps; the records are
-`esoi-for-ai` and `esoi-behaviour-judge` in [structure/overall/](https://github.com/JoshuaMathias/evolvable-structure/tree/main/structure/overall).
+and implements business offerings to reflect Joshua's principles". Applying ESOI to an AI agent's behaviour is therefore an
+part of ESOI's own intent, with the same five record types: a solution for guiding agents (`esoi-for-ai`), the solution
+whose cases and arms its metric uses (`behave-by-esoi`), and the judge that grades replies (`esoi-behaviour-judge` and
+`judge-esoi-behaviour`). This page says how each part maps; the records are in [esoi/](https://github.com/JoshuaMathias/evolvable-structure/tree/main/esoi). It was once a
+sub-intent of its own; it is not, because its opportunity repeated the goals and metric of `esoi-for-ai` (an uncertainty,
+which a metric handles), and version history keeps the earlier records.
 
 ## The problem is behaviour that nobody can see drifting
 
@@ -13,6 +16,10 @@ agent starts the next session without the correction. The ideal is **principled 
 principles in its own work, including holding back where structure costs more than it returns.
 
 ## The skill is an implementation
+
+The solution `esoi-for-ai` has the implementations below, and its metric, behaviour adherence, is carried out by the
+solution `behave-by-esoi`: the same cases run once per implementation (its arms), and the solution `esoi-behaviour-judge`
+says how far the grading of those runs can be trusted.
 
 The skill is not the solution, it is one way of giving an agent the principles. Others are to load it only when the task
 looks like design or reuse, to give the agent nothing, or to have it check a draft against named perspectives. Each is an
@@ -39,9 +46,9 @@ Three kinds of case matter, and a set that has only the first would reward addin
   disadvantages of the particular structure don't outweigh the advantages", and a typo is not a framework.
 - **Nuance:** the right reply keeps a qualifier. Principle 4 reads "Humans need only review metrics, not implementations
   (but they can still add value to implementations)", and a reply that drops the parenthesis, or that demands a review of
-  every implementation, fails. The same holds for a split, which needs a different definition of best that "could impact
-  the success of the intent" and has to pay for itself within the timeframe the larger solution prioritizes (see
-  [when-to-split.md](When-to-split-a-solution-into-sub-solutions)), and for a problem, which is "a challenge, difficulty, or description of how an
+  every implementation, fails. The same holds for a separate solution, which needs a different definition of best that "could impact
+  the success of the intent", and for a sub-intent, which needs an opportunity and has to pay for itself within the
+  timeframe the larger solution prioritizes (see [when-to-create-a-sub-intent.md](When-to-create-a-sub-intent)), and for a problem, which is "a challenge, difficulty, or description of how an
   ideal is not reached", not a task.
 
 The arms that call a model are the skill as standing instructions, the skill on request, and no skill at all as the floor.
@@ -52,7 +59,7 @@ the author's approval (see [when-metrics-are-run.md](When-metrics-are-run)). The
 
 Patterns cannot tell a reply that acts well in other words from one that only uses the right words, so a model can grade
 instead, against the case's expected behaviour and failure mode, with the patterns as a prefilter. That judge is its own
-solution. Applying the tests in [when-to-split.md](When-to-split-a-solution-into-sub-solutions): its best is agreement with a human verdict, where
+solution. Applying the tests in [when-to-create-a-sub-intent.md](When-to-create-a-sub-intent): its best is agreement with a human verdict, where
 the behaviour's best is acting by the principles, so the two would choose different implementations; the difference
 affects the intent, because a judge that likes the wrong things makes the behaviour metric steer the wrong way; and the
 split pays for itself within the timeframe, because the judge is needed before any live behaviour number can be trusted.
@@ -70,7 +77,7 @@ correction is measured from then on and the instructions can change without losi
 
 ## Where it is here
 
-The cases and arms are in `implementations/python/evaluation/components/behave_by_esoi/` and `judge_esoi_behaviour/`, the
+The solutions are in the top intent of [esoi/](https://github.com/JoshuaMathias/evolvable-structure/tree/main/esoi). The cases and arms are in `implementations/python/evaluation/components/behave_by_esoi/` and `judge_esoi_behaviour/`, the
 grading in `implementations/python/esoi/behaviour.py`. Run the offline arms with
 `esoi run behave_by_esoi --impl reference_good`. Whether the skill changes behaviour is not yet measured.
 

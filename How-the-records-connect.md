@@ -8,7 +8,7 @@ describes how those links are written down as columns in record files.
 | Problem | `solution_ids` it is addressed by, `ideal_ids` that oppose it |
 | Ideal | `problem_ids` it opposes |
 | Solution | `problem_ids` and `ideal_ids` it serves, `metric_ids` that measure it, its `implementations`, and `selected` |
-| Implementation | the `solution_id` it carries out, and the `path` of what was built |
+| Implementation | the `solution_id` it carries out, and the `filepath` of what was built |
 | Metric | the `solution_ids` it measures, and the `command` that produces its record |
 
 ## Links agree on both sides
@@ -22,6 +22,20 @@ the most common drift: a record renamed or deleted on one side only. Every probl
 ideal; every ideal opposes at least one problem; every solution has one or more ideals (its own or its parent's) and a
 metric. The mapping is not one-to-one in either direction: one problem can need several solutions, and one solution can
 address several problems.
+
+## Intents and the web of dependencies
+
+The records above all live inside one intent, a folder. Two more links cross the boundaries between intents:
+
+| Where | Link | Meaning |
+|---|---|---|
+| Sub-intent's `intent.csv` | `implements` | The implementation, in the parent intent, that it arises from |
+| Implementation | `sub_intent` | The sub-intent that implementation is specified as (it must name the implementation back) |
+| Implementation | `uses_solution_ids` | The solutions, in any intent, whose interfaces it builds on |
+
+Ids are unique across the whole tree, so a link can name a record anywhere. Hierarchy is only between intents; the
+dependencies between solutions form a web, which solution abstractions, alternative implementations and metrics keep
+safe. See [intents-and-sub-intents.md](Intents-and-sub-intents).
 
 ## Placement
 

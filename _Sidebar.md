@@ -8,12 +8,19 @@
 
 **Understand it**
 
-- [The five intent types](The-five-intent-types)
+- [Intents and the five specification types](Intents-and-the-five-specification-types)
 - [How the records connect](How-the-records-connect)
-- [The overall network and the detailed records](The-overall-network-and-the-detailed-records)
-- [When to split a solution into sub-solutions](When-to-split-a-solution-into-sub-solutions)
+- [Intents and sub-intents](Intents-and-sub-intents)
+- [When to create a sub-intent](When-to-create-a-sub-intent)
+- [The local ESOI index](The-local-ESOI-index)
+- [Finding the specifications a new use case needs](Finding-the-specifications-a-new-use-case-needs)
 - [Choosing by metric](Choosing-by-metric)
+- [A metric must be meaningfully real](A-metric-must-be-meaningfully-real)
+- [Declare, call, measure, promote](Declare)
 - [When metrics are run](When-metrics-are-run)
+- [Depend on other solutions by name](Depend-on-other-solutions-by-name)
+- [What belongs in the library and what stays in an application](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application)
+- [Versioning](Versioning)
 
 **Where it applies**
 
@@ -28,7 +35,7 @@
 - [Solution](Template-Solution)
 - [Implementation](Template-Implementation)
 - [Metric](Template-Metric)
-- [Overall solution network](Template-Overall-solution-network)
+- [Intent](Template-Intent)
 - [Repository standard](Template-The-standard-for-applying-ESOI-in-this-repository)
 - [Review sheet layout](Review-sheet-layout)
 - [Metric run policy](Template-When-metrics-are-run)
@@ -37,7 +44,11 @@
 
 - [Apply ESOI by hand](Apply-ESOI-by-hand)
 - [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
+- [Migrate to intents](Migrate-a-two-level-layout-to-intents)
 - [Install the skill](Install-the-skill)
+- [Assemble the parts of a program by name](Assemble-the-parts-of-a-program-by-name)
+- [Keep a metric's value before and after a piece of work](Keep-a-metrics-value-before-and-after-a-piece-of-work)
+- [Measure an implementation per circumstance](Measure-an-implementation-per-circumstance)
 
 **Background**
 
