@@ -5,8 +5,8 @@ as a few short kinds of record (the problem, the ideal you want, the solution, t
 them), try more than one way, and let a measurement pick the best. The structure stays steady while the ways of doing
 things improve, and it changes with you when your intent does.
 
-It works for anything with an intent and more than one way to serve it: a product, code, a course, a coaching program,
-a team process, a personal schedule.
+It works for any conscious intention and more than one way to serve it: a product, code, a course, a coaching program,
+a team process, or a personal schedule. See [What ESOI is](https://github.com/JoshuaMathias/evolvable-structure/wiki/What-ESOI-is).
 
 ## Tutorials
 
