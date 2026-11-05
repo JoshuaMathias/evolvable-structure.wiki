@@ -7,8 +7,8 @@ extra model call. It does not select anything: a slice verdict is a proposal for
 
 | Part | What it is |
 |---|---|
-| Variant, `name@key=value` | The same implementation with other parameters (`esoi.variants`). The string is the `impl` cell of a results row, a `--impl` value, a `using=` value and a `selected` cell, so everything that compares `impl` strings works unchanged. Keys are sorted and values written as what they read as (`true`, `false`, whole numbers, decimals), so one variant has one spelling (`k=01` is `k=1`). |
-| `circumstances.csv` | One row per situation: `circumstance_id`, `case_filter`, `run_filter`, `problem_ids`, `solution_ids`. Every cell is an id, a link or a condition a machine reads (`esoi.circumstances`). The id is a name (lower case letters, digits, `_`, `-`): the rule of `esoi.assemble`. A row that cannot be read stops the run. |
+| Variant, `name@key=value` | The same implementation with other parameters (`esoi.runtime.implementation_selection.variants`). The string is the `impl` cell of a results row, a `--impl` value, a `using=` value and a `selected` cell, so everything that compares `impl` strings works unchanged. Keys are sorted and values written as what they read as (`true`, `false`, whole numbers, decimals), so one variant has one spelling (`k=01` is `k=1`). |
+| `circumstances.csv` | One row per situation: `circumstance_id`, `case_filter`, `run_filter`, `problem_ids`, `solution_ids`. Every cell is an id, a link or a condition a machine reads (`esoi.optimization.leaderboard.circumstances`). The id is a name (lower case letters, digits, `_`, `-`): the rule of `esoi.runtime.assemble_by_name.assemble`. A row that cannot be read stops the run. |
 | Slice rows | `esoi run --record` appends one derived row per circumstance, `sample` = `slice:<id>`. They are left out of the default verdict. |
 | `per_case.csv` | The per-case log beside the results log: one row per case of the newest run of each arm and sample. Appended, then compacted through a temporary file, so two recorders do not lose each other's rows, and rows of older cases are pruned. |
 
@@ -44,7 +44,7 @@ root = Path(tempfile.mkdtemp()) / "demo"
 scaffold.init(root, "demo_pkg", say=lambda text: None)
 component = root / "evaluation" / "components" / "greet_a_person"
 build = 'def build(meter, **params):\n    def run(kind, args):\n        n = args["n"]\n        return {"n": n if n %s params.get("cut", 5) else -1}\n    return run\n'
-(component / "impls" / "live.py").write_text('"""BASELINE: nothing added, the harness as it is."""\n' + build % "<=")   # right for small n
+(component / "impls" / "live.py").write_text('"""Nothing added, the harness as it is."""\n' + build % "<=")   # right for small n
 (component / "impls" / "alt.py").write_text(build % ">")     # right for large n
 (component / "cases.json").write_text(json.dumps([
     {"id": f"c{n}", "kind": "k", "size": n, "heldout": n in (3, 7), "args": {"n": n}, "expect": {"eq": {"n": n}}} for n in range(1, 9)]))
@@ -67,38 +67,37 @@ print([row for row in rows if row[0] == "alt@cut=5"])
 # [('alt@cut=5', 'full', '3/8'), ('alt@cut=5', 'slice:big', '3/3'), ('alt@cut=5', 'slice:small', '0/5')]
 ```
 
-On the full set `live` (5/8) beats `alt@cut=5` (3/8), and the slice rows stay out of that verdict (so does a run of named cases
+On the full set `live` (5/8) is ahead of `alt@cut=5` (3/8), a best guess that is not yet significant, and the slice rows stay out of that verdict (so does a run of named cases
 recorded with `--only`; an arm recorded only on named cases is listed as `not comparable: named cases only`, never skipped).
 
 ## Reading a slice verdict
 
-`leaderboard.slice_verdicts` judges one arm against the others inside each circumstance, with the same rules as the board.
+`leaderboard.slice_verdicts` judges one arm against the others inside each circumstance, with the board's tests but always with `require_significance`: an add-on has to show its marginal value, so a mere lead in a slice never beats the baseline.
 
 ```python
 from esoi import leaderboard
 
 verdicts = leaderboard.slice_verdicts("greet_a_person", "live", leaderboard.slice_results(config.results_path))
 print([(cid, label) for cid, label, _ in verdicts])
-# [('big', 'LOSS'), ('small', 'WIN')]
+# [('big', 'TIE'), ('small', 'WIN')]
 ```
 
-Read `big LOSS` as a PROPOSAL: in the big circumstance `alt@cut=5` passed 3 of 3 against 0 of 3. It is a lead for a person to
-act on, for example by measuring more cases of that kind. Nothing is selected by it, and a verdict on three cases is weak: the
-margin the board uses does not grow as the slice shrinks, so a person weighs the slice's size, its held-out cases and how many
-circumstances were looked at.
+Read `big TIE` as a lead, not a result: in the big circumstance `alt@cut=5` passed 3 of 3 against 0 of 3, which an exact test
+puts at p = 0.05, not below it, so `live` stays and the verdict says more cases would settle it. A slice verdict is a PROPOSAL for a
+person, nothing is selected by it, and the test sees only the slice's cases, so a person weighs the slice's size, its held-out cases
+and how many circumstances were looked at.
 
 ## The design rule for an add-on
 
 An add-on is only justified by measured marginal value over the baseline "none: provider-native plus the harness as is" in the
-circumstance it serves. The baseline is the incumbent and ties go to it, and the margin must scale with slice size.
+circumstance it serves. The baseline is the incumbent and ties go to it, and a gain must be significant on the slice's own cases.
 
 So pass the baseline arm as the incumbent to `slice_verdicts` (above, `live`): the add-on has to beat it inside the circumstance
-it serves, under the same `run_filter`, and a TIE is the baseline keeping its place. The scaling of the margin with slice size is
-not built.
+it serves, under the same `run_filter`, and a TIE is the baseline keeping its place.
 
 ## Designed, not built
 
-A routed selection (a map from circumstance to arm, written by `esoi select --promote`, and a `facts=` layer in `esoi.runtime` that
+A routed selection (a map from circumstance to arm, written by `esoi select --promote`, and a `facts=` layer in `esoi.runtime.implementation_selection.declare` that
 applies it) is designed and not built. It waits for an adopter to show a measured slice disagreement and for an offline
 `rank_by_circumstance` component with always-route and never-route validity arms, so that routing is itself measured before it
 is adopted. Until then the selection is one arm per solution, as before.
@@ -109,4 +108,4 @@ Which circumstances exist, their thresholds and the fields that carry them in th
 supplies the table, the variants, the slices and the log.
 
 ---
-*Generated from [docs/guides/measure-per-circumstance.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/guides/measure-per-circumstance.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/how-to/measure-per-circumstance.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/measure-per-circumstance.md) in the repository. Edit it there: changes made on the wiki are replaced.*

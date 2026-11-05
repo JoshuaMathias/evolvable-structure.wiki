@@ -94,10 +94,10 @@ leaderboard compares it on model calls. Free is never inferred from a missing pr
 ## 4. Promote
 
 ```bash
-esoi select --promote           # only the solutions a rival clearly beats
+esoi select --promote           # the solutions a rival leads on the metric (the verdict says if the lead is significant)
 ```
 
-When a rival beats the selected implementation on the same cases beyond the noise, `esoi select --promote` either switches
+When a rival has a higher result than the selected implementation on the same cases (and a policy of `require_significance` is not set, in which case only a significant lead counts), `esoi select --promote` either switches
 the solution's `selected`, the metric's command and the evidence in `selected_by` (the dates of the runs, the commit, the
 cases hash, the pass counts), or prints that exact proposal for a person. Which it does is the solution's `promotion` cell:
 `automatic` lets the metric decide; empty or anything else asks a person. It never promotes on a row without a `cases_sha`, on
@@ -118,8 +118,8 @@ is nothing to keep in step; rule S23 compares only a table that still holds its 
 declared in code are one set. Write `[selection]` in `esoi.toml` when the deployment layer is wanted, with `table = "pkg/sel.py:SELECTION"`
 inside it for an existing table.
 
-The Python layer is `esoi.runtime`; the records and the rules behind it are `esoi.declarations` (rule S30), `esoi.promote` and
-`esoi.select`. Moving an existing project: [migrate-to-intents.md](Migrate-a-two-level-layout-to-intents).
+The Python layer is `esoi.runtime.implementation_selection.declare`; the records and the rules behind it are `esoi.structure.intent_registry.specify_from_code.declarations` (rule S30), `esoi.optimization.promote_the_winner.promote` and
+`esoi.runtime.implementation_selection.select`. Moving an existing project: [migrate-to-intents.md](Migrate-a-two-level-layout-to-intents).
 
 ---
 *Generated from [docs/explanation/graceful-selection.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/graceful-selection.md) in the repository. Edit it there: changes made on the wiki are replaced.*

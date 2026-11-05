@@ -103,4 +103,4 @@ Fully functional code or solution, but it can be an abstract class, template, or
 Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
 
 ---
-*Generated from [docs/templates/solution.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/solution.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/solution.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/solution.md) in the repository. Edit it there: changes made on the wiki are replaced.*

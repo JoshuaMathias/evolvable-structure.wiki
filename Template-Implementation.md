@@ -43,4 +43,4 @@ _Solutions that the implementation uses. Note: Ideally the ESOI framework used e
 What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
 
 ---
-*Generated from [docs/templates/implementation.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/implementation.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/implementation.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/implementation.md) in the repository. Edit it there: changes made on the wiki are replaced.*

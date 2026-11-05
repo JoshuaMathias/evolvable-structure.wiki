@@ -8,6 +8,8 @@ canned answer or a hand-typed value measures the plumbing around the thing, and 
 evidence (the problem `prob-simulated-arm-false-loss` is one way this goes wrong; a perfect scripted judge scoring 100% is
 another).
 
+The full list of what a metric contains is in [what a metric includes](What-a-metric-includes).
+
 ## What real means
 
 - **The judged thing is the real thing.** If a metric says a model picks the right record, a model picks it. If it says a search
@@ -21,7 +23,7 @@ another).
 - **Plumbing still gets tested.** A scripted judge is the right tool for a unit test of batching, retries or error handling.
   Keep it in the tests, not in the metric.
 - **Cost and noise are part of the record.** A real run costs tokens and moves a little between repeats; the results log
-  records both, and a small margin between two real runs is noise.
+  records both, and a small gap between two real runs is not evidence until a test says so.
 
 ## What `esoi check` does about it (S31)
 

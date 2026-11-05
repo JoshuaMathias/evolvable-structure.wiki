@@ -4,6 +4,12 @@ The point of keeping alternatives is that the authoritative metric, chosen by th
 that runs, so nobody has to settle it by reading and debating each alternative. Judgment and other perspectives still
 matter: they define the problems, ideals and metric, and they propose and improve the alternatives the metric compares.
 
+The metric is one number that says which alternative is best across all factors, and a cascade estimates that same number at rising
+cost: [a cascade runs one criterion](A-cascade-runs-one-criterion) ([how to write one](Write-a-cascade-that-stays-one-number)).
+
+What a metric should include (outcome, cost, time, risk gates, abstention, freshness) and three ways to lean on other people's or a
+foundation's metrics are in [what a metric includes](What-a-metric-includes).
+
 ## Run alternatives on the same cases
 
 A metric is a set of cases and a way to score an implementation on them. Each implementation is run on the same cases and
@@ -25,15 +31,85 @@ good from naive.
 A solution none of whose metrics has a command that records a run (`esoi run <component> --impl <name>`) is a specification: defined, with alternatives, but not measured
 yet. That is derived from the missing run and never declared. Its next step is a milestone, a value of its metric.
 
+## Who beats whom: the highest result wins, and the verdict says how sure we are
+
+The authoritative metric decides, and it is responsible for everything that matters to the solution. If cost, speed or simplicity
+matter, they belong inside the metric (a balanced score with written weights is one way), not in a separate rule here.
+
+The library's rule is one sentence: **the arm with the highest result on the authoritative metric at the latest comparable stage
+wins and is selected, significant or not.** A new solution with no end users yet should still use the best thing it has, and so
+should a solution whose lead is measured at a cheap stage because the costly stages have not been reached. Exactly equal results
+keep the selected arm. What changes with the evidence is the wording of the verdict, never the choice:
+
+- **Significant lead.** "b is better than a (exact McNemar test, Holm-adjusted p=0.004, 12 of 40 cases disagree)".
+- **Best guess.** "best guess, not yet significant: b leads a (b 0.7 against a 0.55; exact McNemar test, Holm-adjusted p=0.0625,
+  4 of 30 cases disagree); more cases would settle it".
+
+When both arms have per-case results on the same cases (`esoi run --record` keeps them in `per_case.csv`), the leaderboard asks
+the question a scientist would:
+
+1. **Look only at the cases where the two arms differ.** A case both handle the same way says nothing about which is better.
+2. **Does the leader win those cases more often than a fair coin would?** For pass or fail per case this is the exact paired
+   McNemar test. For a metric that is a score per case (the balanced score), it is the exact sign test on the paired scores. The
+   test is one-sided: the question is only "is the challenger better?". With several rivals, Holm's correction raises the
+   p-values so that looking at many rivals does not manufacture a significant lead. The default significance level is 0.05.
+3. **Only totals?** If per-case rows are missing but both arms have pass counts on the same cases and sample, Fisher's exact
+   one-sided test on the two totals is used instead. It is weaker than the paired test (it cannot use the fact that both arms
+   saw the same cases), so it needs a bigger gap, but it is still a test. The verdict names the test it used.
+4. **No test possible?** A figure with no case counts (a balanced score recorded as one number, a public figure, one judgement) is
+   compared on the point estimate and labelled a best guess.
+
+Every pass rate is shown with its 95% Wilson interval, which shows how little a small sample says.
+
+### Size the highest stage so a difference can reach significance
+
+A best guess turns into evidence by measuring more cases, never by a margin. So size the highest cascade stage so that a meaningful
+difference between arms could be significant there. The library invents no power threshold: the verdict's p and its count of
+disagreeing cases show when a stage cannot settle it. If a stage keeps returning "4 of 30 cases disagree", the stage is too small
+for the differences that matter, and the next stage should be larger. A solution whose highest stage always reads "best guess"
+is telling you its metric cannot yet separate its arms. For a new solution that is fine: it uses the leader meanwhile.
+
+### Stricter policy for production, optional
+
+A solution with production end users may not want to move on a best guess. In `esoi.toml`, a `[switching]` table sets the project's
+policy and a `[switching.<solution id>]` table sets one solution's, which overrides the project:
+
+```
+[switching]
+alpha = 0.01                  # what counts as significant (a lower level than 0.05)
+[switching.my-solution]
+require_significance = true   # the selected arm stays until a rival is significantly better
+min_cases = 30                # shared cases needed before a lead can count as significant
+require_stage = "whole"       # a cascade stage the winner must have a result at (checked when promoting)
+```
+
+`require_significance = true` is the opt-in: with it, a lead that is not significant is a TIE and the verdict says so ("b is not
+shown better than a (p=0.0625, 4 of 30 cases disagree); more cases would settle it"). `alpha` and `min_cases` set what counts as
+significant, so by themselves they only change the wording of a verdict; with `require_significance` they decide whether the
+selected arm stays. A value looser than the library default is read as the default. The verdict names the requirement that kept the
+selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01". `best_guess_switch = false` from
+earlier versions is still read, as an alias of `require_significance = true`; it is deprecated.
+
+A slice verdict for one circumstance (see [measure per circumstance](Measure-an-implementation-per-circumstance)) always requires
+significance, because an add-on must show its marginal value over the baseline.
+
+`esoi select --promote` follows the same verdict. `esoi evidence-table --file README.md` writes a table of every arm (interval,
+cost per passing case and seconds for information, the verdict and its p-value) between two marker lines
+(`<!-- esoi:evidence-table:begin -->` and `<!-- esoi:evidence-table:end -->`), with what others measured beside it and never
+added to it. The mathematics is in `esoi/optimization/leaderboard/stats.py`, standard library only.
+
+Whether a consumer takes a new selection the day it ships is the consumer's choice, not the library's: see
+[pin selections for production and update on your schedule](Pin-selections-for-production-and-update-on-your-schedule).
+
 ## Verdicts
 
 For a selected implementation, comparing it with its rivals on the same cases gives one of four verdicts.
 
 | Verdict | Meaning |
 |---|---|
-| WIN | It beats every rival, by pass rate or by clearly lower spend at the same pass rate |
-| TIE | A rival is inside the noise; the selection is kept for a stated reason, not decided by the number |
-| LOSS | A rival beats it; adopt the rival or write down why not |
+| WIN | It has the highest result; the verdict says whether the lead is significant or a best guess |
+| TIE | Exactly equal to a rival, or the policy requires significance and no lead is significant; the selection stays, and the verdict says what would settle it |
+| LOSS | A rival has a higher result (significant, or a best guess); adopt it or write down why not |
 | UNMEASURED | No rival was measured on the same cases |
 
 ## Adopting the winner
@@ -42,12 +118,6 @@ A LOSS is a decision, and `esoi select --promote` makes it from the evidence: it
 command and the reason, or prints exactly that for a person, by the solution's `promotion` cell. It only acts on rows with a
 `cases_sha`, scored on the same cases and sample, whose results are current. See
 [declare, call, measure, promote](Declare).
-
-## Noise
-
-Runs that call a model move between repeats of the same code, so a small gap between two of them is noise. Use exact
-counts when nothing was sampled, and a pass-rate margin and a spend tolerance when something was. State the margin where
-the comparison is made rather than reading differences into it.
 
 ## Stand-ins
 
@@ -60,9 +130,10 @@ and model `simulated`, and it is compared on model calls. A missing price alone 
 
 ## Reference arms
 
-Some implementations are not rivals. A **baseline** is a floor someone might plausibly ship and is compared. An
-**ablation** is part of a candidate measured alone, and a **validity** arm checks the metric itself, so neither is offered
-as the thing to adopt. Mark each by the first word of its description.
+Some implementations are not rivals. An **ablation** is part of a candidate measured alone, and a **validity** arm checks the
+metric itself, so neither is offered as the thing to adopt. Mark each by the first word of its description. There is no baseline
+mark: a simple arm someone might plausibly ship is an ordinary implementation that competes on the one balanced metric, and wins
+when the metric says so (if it should not win, the metric lacks a factor).
 
 ## Cascading conditionals
 
@@ -81,6 +152,32 @@ unless another implementation scored higher at an earlier stage the two share an
 stays chosen until it is. A result expires when the measured code or the cases changed, or when it is older than the
 stage allows; an expired result counts as not run. Rule S32 checks that the list can be read and S33 that `selected` is the
 implementation the cascade chooses.
+
+A stage with `kind=idea` and a `scale` needs no implementation: qualitative questions about an idea are answered and converted to
+a number by ratings or weights, and `scale` says where the meaning of every rating value is written. It evaluates ideas before
+anything is built; like `public` it claims no results row and needs no gate.
+
+### Expiration
+
+A metric's optional `expiration` field answers "when do metrics need to be rerun?": `never` (the default when nothing is set) or
+a number of days such as `90 days`. A project sets a default for all its metrics in `esoi.toml`, which a metric overrides:
+
+```
+[expiration]
+default = "180 days"
+```
+
+Precedence, most specific first: the stage's `max-age-days`, the metric's `expiration`, the project's `[expiration] default`, and
+with none of them a result never expires by age (`cascade.load_stages` applies it). A metric can say `never` against a project
+default. Expiration is not staleness: a result whose implementation, cases or measured code changed is stale and counts as not run
+whatever the expiration says (which files count as measured code is the staleness rule, see
+[When metrics are run](When-metrics-are-run#staleness-and-expiration)); a stale row informs and is re-run when a decision depends on it. Expiration only decides when a result that
+is still current is asked for again, and it applies through the cascade (a metric with no `cascading_conditionals` has no stages to
+expire). Expiring the costly later stages lets an improved implementation be selected quickly from the earlier, cheaper ones; that
+is not recommended for a high-stakes production system, which should instead require a significant gain
+(`require_significance`, above) and pin its selections with [`esoi lock`](Pin-selections-for-production-and-update-on-your-schedule).
+
+Guidance: the expected order of the stages is in [the first stage needs no model](The-first-stage-needs-no-model).
 
 ## When to run
 

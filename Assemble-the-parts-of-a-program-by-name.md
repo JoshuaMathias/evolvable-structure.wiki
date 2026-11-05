@@ -1,6 +1,6 @@
 # Assemble the parts of a program by name
 
-Use `esoi.assemble` when one solution's implementation needs another solution, and you want the two to meet by name instead of by
+Use `esoi.runtime.assemble_by_name.assemble` when one solution's implementation needs another solution, and you want the two to meet by name instead of by
 import. A configuration file, a database row or an environment variable can then say which implementation to use, a missing
 or circular need fails when the program starts, and nothing is loaded that nobody vouched for. Why it is built this way is in
 [Depend on other solutions by name](Depend-on-other-solutions-by-name).
@@ -50,7 +50,8 @@ class Plain:
 ```python
 # mylib/system.py
 from pathlib import Path
-from esoi.assemble import Assembler, AssemblyConfig
+from esoi.runtime.assemble_by_name.assemble import Assembler
+from esoi.runtime.assemble_by_name.assembly_config import AssemblyConfig
 
 # once, in the package: its scope, its folder, and the modules that declare its solutions and arms
 parts = Assembler("mylib", Path(__file__).parent, modules=("mylib.solutions", "mylib.arms"))
@@ -78,12 +79,15 @@ print(*system.reasons, sep="\n")                     # store -> memory (layer: c
   supplies that is not listed is an error, never a fall-through. `selection_environ` is a mapping you pass in; only
   `ESOI_SELECT_<SCOPE>_<SOLUTION_ID>` is read from it.
 - A cycle or a need with no arm fails at startup and names the chain: `report (plain) needs store: no arm, not provided (chain: report -> store)`.
+- A part used on only some paths is declared `index: Lazy[Index]` (`from esoi.runtime.assemble_by_name.lazy_need import Lazy`). It is still a need of the
+  solution, but `assemble` hands over a stand-in and builds the part on its first attribute read, once. `pending_needs` and `closure`
+  leave it out, so a path that never touches it never asks for what it needs; a part nothing can build raises `AssemblyError` at that first use.
 - The result is frozen: `system.choice("report")` and `system.implementation("report")` are what was chosen and loaded when
   `assemble` ran. `parts.choice` and `parts.resolve` look up when called.
 
 ## What an Assembler refuses
 
-It is strict where plain `esoi.runtime` is permissive. It never searches a parent folder for an `esoi.toml`, never runs a
+It is strict where plain `esoi.runtime.implementation_selection.declare` is permissive. It never searches a parent folder for an `esoi.toml`, never runs a
 selection table, never reads the deployment table, `override()` or the process environment, never changes `sys.path`, and
 raises where the runtime falls through. A module is imported only if a record of the package names it, it starts with the scope,
 and its file lies inside the package folder. `parts.register` refuses the package's own arm names; so does a later
@@ -103,14 +107,27 @@ assert parts.uses_problems(Path("esoi")) == []   # needs match the column; no de
 `uses_problems` also reports a need on a solution that has no default arm unless it is tagged `consumer-provided` (the
 consumer supplies it), and the reverse: a `consumer-provided` solution that has a default arm. An arm that cannot be
 imported (an optional extra is not installed) is reported as a finding, and `sync_uses` leaves its row alone and returns the
-finding.
+finding. A recorded alternative that names no code (an empty `filepath`) and has no declaration is a described alternative, an
+"arm not built yet": it has no needs, is not a finding, and `sync_uses` keeps its `uses_solution_ids` as written.
 
 ## What the library does not do
 
-It reads no environment: the only environment `esoi` sees is `AssemblyConfig.selection_environ`, a mapping you pass in. It does
+It reads no environment: the only environment `esoi` sees is a mapping you pass in, `AssemblyConfig.selection_environ` for the
+choice of an arm and `AssemblyConfig.consumer_environ` for arm options. An arm declares as data which option comes from which
+variable (`ENVIRON = {"api_key": "SERVICE_API_KEY"}`, a tuple of names means the first present wins, and
+`ENVIRON_REQUIRED = ("api_key",)` names the options it cannot be built without). `assemble_defaults` fills a declared option from
+`consumer_environ` unless `options` gives it, says so in the reason line by variable name (never value), and leaves a required
+option that is absent pending with a line naming the variables. So a consumer's whole wiring can be
+`assemble_defaults(AssemblyConfig(consumer_environ=os.environ))`. It does
 not import your application, install anything, or choose the best arm; the metric does that (`esoi select --promote`).
 What belongs in `esoi` and what stays in your application is in
 [What belongs where](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application).
 
+## Build on another package's defaults
+
+A package that builds on another gives `Assembler(..., parent=other)`; the cascade then ends in the child's default and the parent's, a
+choice that differs can carry `reasons`, and `explain` shows every layer. See
+[Build on another package's defaults and say why you differ](Build-on-another-packages-defaults-and-say-why-you-differ).
+
 ---
-*Generated from [docs/guides/assemble-by-name.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/guides/assemble-by-name.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/how-to/assemble-by-name.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/assemble-by-name.md) in the repository. Edit it there: changes made on the wiki are replaced.*

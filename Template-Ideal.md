@@ -41,4 +41,4 @@ A practical metric or solution, or technology.
 Problems the ideal opposes.
 
 ---
-*Generated from [docs/templates/ideal.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/ideal.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/ideal.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/ideal.md) in the repository. Edit it there: changes made on the wiki are replaced.*

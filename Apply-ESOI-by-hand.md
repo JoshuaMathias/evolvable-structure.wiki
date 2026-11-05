@@ -31,7 +31,7 @@ write that solution's id on the implementation.
 Write five to ten cases: an input and what a good output looks like. Run each implementation on them, by hand if need be,
 and record one row in a results table with the date, the implementation, cases passed out of cases run, the version of the
 thing measured, and a short fingerprint of the case file (a file hash, or a version number you bump when cases change).
-The columns are in [record-headers/results.csv](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/record-headers/results.csv).
+The columns are in [record-headers/results.csv](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/record-headers/results.csv).
 
 ## 4. Decide and write it down
 
@@ -49,4 +49,4 @@ When the files multiply, move to [the tools](Apply-ESOI-with-the-Python-tools), 
 owner, and that results are fresh.
 
 ---
-*Generated from [docs/guides/apply-by-hand.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/guides/apply-by-hand.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/how-to/apply-by-hand.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/apply-by-hand.md) in the repository. Edit it there: changes made on the wiki are replaced.*

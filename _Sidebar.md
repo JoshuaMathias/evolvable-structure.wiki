@@ -1,34 +1,91 @@
 **[Home](Home)**
 
-**Start here**
+**Tutorials**
+
+- [Assemble a solution and get its environment ready](Assemble-a-solution-and-get-its-environment-ready)
+
+**How-to guides**
+
+- [Apply ESOI by hand](Apply-ESOI-by-hand)
+- [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
+- [Migrate to intents](Migrate-a-two-level-layout-to-intents)
+- [Migrate from esoi 0.3 to 0.4](Migrate-a-program-from-esoi-03-to-04)
+- [Install the skill](Install-the-skill)
+- [Search records and items together](Search-records-and-items-together)
+- [Use public evidence](Use-public-evidence-beside-your-own-results)
+- [Declare a solution's interface and call it with one function](Declare-a-solutions-interface-and-call-it-with-one-function)
+- [Assemble the parts of a program by name](Assemble-the-parts-of-a-program-by-name)
+- [Adopt a solution from a library](Adopt-a-solution-from-a-library)
+- [Declare what an implementation needs from its environment](Declare-what-an-implementation-needs-from-its-environment)
+- [Install only what your solutions need](Install-only-what-your-solutions-need)
+- [Build on another package's defaults and say why you differ](Build-on-another-packages-defaults-and-say-why-you-differ)
+- [Pin selections for production and update on your schedule](Pin-selections-for-production-and-update-on-your-schedule)
+- [Follow a parent repository's selections](Follow-a-parent-repositorys-selections)
+- [Iterate on an LLM arm without repeating model calls](Iterate-on-an-LLM-arm-without-repeating-model-calls)
+- [Keep a consumer current with an AI agent](Keep-a-consumer-current-with-an-AI-agent)
+- [Keep a metric's value before and after a piece of work](Keep-a-metrics-value-before-and-after-a-piece-of-work)
+- [Fit public benchmarks into one generic metric](Fit-public-benchmarks-into-one-generic-metric)
+- [Write a cascade that stays one number](Write-a-cascade-that-stays-one-number)
+- [Measure an implementation per circumstance](Measure-an-implementation-per-circumstance)
+- [Keep records beside the code](Keep-records-beside-the-code)
+- [Generate the README of every intent folder](Generate-the-README-of-every-intent-folder)
+- [Write problems and ideals that hold up](Write-problems-and-ideals-that-hold-up)
+- [Admit a technology that does not fit the structure](Admit-a-technology-that-does-not-fit-the-structure)
+- [Generate the wiki from the docs](Generate-the-wiki-from-the-docs)
+- [Scope the role of a solution](Scope-the-role-of-a-solution)
+- [Start from the flow](Start-from-the-flow)
+- [Choose when a result is stale](Choose-when-a-result-is-stale)
+- [Navigate standards by risk tag](Navigate-standards-by-risk-tag)
+
+**Explanation**
 
 - [What ESOI is](What-ESOI-is)
-- [The ESOI steps](The-ESOI-steps)
-- [Apply ESOI by hand](Apply-ESOI-by-hand)
-
-**Understand it**
-
+- [The order of building with structure](The-order-of-building-with-structure)
 - [Intents and the five specification types](Intents-and-the-five-specification-types)
 - [How the records connect](How-the-records-connect)
+- [A problem says what is true; an ideal says the state you want](A-problem-says-what-is-true-an-ideal-says-the-state-you-want)
 - [Intents and sub-intents](Intents-and-sub-intents)
 - [When to create a sub-intent](When-to-create-a-sub-intent)
+- [Why a new technology needs a decision, not a slot](Why-a-new-technology-needs-a-decision)
 - [The local ESOI index](The-local-ESOI-index)
 - [Finding the specifications a new use case needs](Finding-the-specifications-a-new-use-case-needs)
+- [One search for records and items, written once](One-search-for-records-and-items)
+- [Judge public evidence like a scientist](Judge-public-evidence-like-a-scientist)
 - [Choosing by metric](Choosing-by-metric)
+- [What a metric includes](What-a-metric-includes)
 - [A metric must be meaningfully real](A-metric-must-be-meaningfully-real)
+- [A cascade runs one criterion](A-cascade-runs-one-criterion)
+- [The first stage needs no model](The-first-stage-needs-no-model)
 - [Declare, call, measure, promote](Declare)
 - [When metrics are run](When-metrics-are-run)
 - [Depend on other solutions by name](Depend-on-other-solutions-by-name)
+- [Declare environment needs beside the arm](Declare-environment-needs-beside-the-arm)
+- [Override only what differs, and say why](Override-only-what-differs)
+- [Adopting solutions from a library](Adopting-solutions-from-a-library)
 - [What belongs in the library and what stays in an application](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application)
 - [Versioning](Versioning)
-
-**Where it applies**
-
+- [Where each part of esoi lives](Where-each-part-of-esoi-lives)
 - [Applying ESOI beyond code](Applying-ESOI-beyond-code)
 - [ESOI applied to AI behaviour](ESOI-applied-to-AI-behaviour)
+- [The definitions and principles, in Joshua Mathias's words](The-definitions-and-principles)
+- [Where the template came from](Where-the-template-came-from)
+- [Related frameworks and designs](Related-frameworks-and-designs)
+- [A solution holds alternatives of one job](A-solution-holds-alternatives-that-do-the-same-job)
+- [A metric builds on its foundation](A-metric-builds-on-its-foundation)
+- [Follow the parent](Follow-the-parent)
+- [Glossary](Glossary)
+- [Why prose is not evidence that code uses a solution](Why-prose-is-not-evidence-that-code-uses-a-solution)
 
-**Templates**
+**Reference**
 
+- [Requirements: every kind, its fields, and the commands](Requirements)
+- [The lock: file, API, command line and exit codes](The-lock)
+- [Names and ids](Names-and-ids)
+- [`esoi attest`](esoi-attest)
+- [Component documents](Component-documents)
+- [Records beside the code](Records-beside-the-code-standard)
+- [The README of an intent folder](The-README-of-an-intent-folder-standard)
+- [Docs commands](Docs-commands)
 - [All templates](Templates)
 - [Problem](Template-Problem)
 - [Ideal](Template-Ideal)
@@ -39,19 +96,10 @@
 - [Repository standard](Template-The-standard-for-applying-ESOI-in-this-repository)
 - [Review sheet layout](Review-sheet-layout)
 - [Metric run policy](Template-When-metrics-are-run)
+- [Overall solution network template](Overall-solution-network-template)
+- [Template The intent folder](Template-The-intent-folder)
+- [The solution folder template](The-solution-folder-template)
 
-**Guides**
+**More**
 
-- [Apply ESOI by hand](Apply-ESOI-by-hand)
-- [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
-- [Migrate to intents](Migrate-a-two-level-layout-to-intents)
-- [Install the skill](Install-the-skill)
-- [Assemble the parts of a program by name](Assemble-the-parts-of-a-program-by-name)
-- [Keep a metric's value before and after a piece of work](Keep-a-metrics-value-before-and-after-a-piece-of-work)
-- [Measure an implementation per circumstance](Measure-an-implementation-per-circumstance)
-
-**Background**
-
-- [The definitions and principles, in Joshua Mathias's words](The-definitions-and-principles)
-- [Where the template came from](Where-the-template-came-from)
-- [Related frameworks and designs](Related-frameworks-and-designs)
+- [The ESOI steps](The-ESOI-steps)

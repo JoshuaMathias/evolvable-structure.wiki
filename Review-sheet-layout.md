@@ -107,6 +107,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `record` | generated |
 | `disadvantages` | generated |
 | `cascading_conditionals` | generated |
+| `expiration` | generated |
 | `solution_ids` | generated |
 | `command` | generated |
 | `latest_result` | generated |
@@ -117,4 +118,4 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `tracking_notes` | reviewer |
 
 ---
-*Generated from [docs/templates/review-sheet.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/review-sheet.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/review-sheet.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/review-sheet.md) in the repository. Edit it there: changes made on the wiki are replaced.*

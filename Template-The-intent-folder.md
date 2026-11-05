@@ -2,7 +2,7 @@
 
 > In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
 
-An intent is a folder. Its record is `intent.csv` (one row) and its specifications are the five record files beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. Recording intents as folders is the selected implementation of the `intent-registry` solution; its rival, records kept beside the code they describe, stays a listed alternative, so the folder layout is one way to record the hierarchy, not the only one.
+An intent is a folder. Its record is `intent.csv` (one row) and its specifications are the five record files beside it. The top intent is why the project exists, in the project's own words (it is custom to the project, never about ESOI unless ESOI is the project); the configured folder only holds it. The evolvable structure the project applies is a solution inside the top intent, whose implementation may use the esoi solutions. A sub-intent is a subfolder, named by its `intent_id`, that holds its own `intent.csv`; it arises as an implementation of a solution in the parent intent. Recording intents as folders is one implementation of the `intent-registry` solution; its rival keeps each solution's records beside the code they describe (see [the solution folder](The-solution-folder-template) and [the standard](Records-beside-the-code-standard)). Which one a repository uses is chosen by the metric `metric-navigable-records`, so the folder layout is one way to record the hierarchy, not the only one.
 
 ```
 <folder>/                   holds the top intent
@@ -19,6 +19,8 @@ An intent is a folder. Its record is `intent.csv` (one row) and its specificatio
 | `name` | you | What is a specific phrase which distinguishes the topic of the intent from other intents? |
 | `vision_statement` | you | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. |
 | `opportunities` | you | What are potentials inspired by this intent? |
+| `solution_coherence` | you | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
+| `solution_diagram` | you | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
 | `implements` | you | Sub-intent only: the full id of the parent intent's implementation it arises from (`<solution_id>:<name>`). Empty for the top intent. |
 
 ## What it is not
@@ -34,4 +36,4 @@ In the parent intent's `implementations.csv`, the implementation the sub-intent 
 Only when it brings insights on opportunities that do not emerge directly from the parent intent or the solution it implements; its `opportunities` cell states them (see [when to create a sub-intent](When-to-create-a-sub-intent)). Risks belong in an implementation's or a metric's disadvantages and uncertainties in the solution's metric, so neither earns a sub-intent alone.
 
 ---
-*Generated from [docs/templates/intent-layout.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/intent-layout.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/intent-layout.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/intent-layout.md) in the repository. Edit it there: changes made on the wiki are replaced.*

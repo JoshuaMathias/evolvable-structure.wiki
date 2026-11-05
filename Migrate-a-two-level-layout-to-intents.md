@@ -87,9 +87,9 @@ new version first (`pip install -U` with the same command as before).
    now the solution's `selected` in `solutions.csv`, rule S23 has nothing to compare for that entry (it still compares an entry
    that keeps its `default`, so you can move one entry at a time), and `esoi select --promote` can change it. Where your code builds a
    `Selector` itself, build it with `Selector.from_config(config)`, or `Selector(table, defaults)` with `defaults` from
-   `esoi.select.records_defaults(config)`. A package that is installed without the records cannot read them: keep the `default`
+   `esoi.runtime.implementation_selection.select.records_defaults(config)`. A package that is installed without the records cannot read them: keep the `default`
    in the table (S23 keeps checking it), or write `esoi select --snapshot esoi_selection.json`, ship that file beside the top
-   package and pass `esoi.select.snapshot_defaults(path)` as `defaults`.
+   package and pass `esoi.runtime.implementation_selection.select.snapshot_defaults(path)` as `defaults`.
 3. **Declare alternatives where they are (optional).** Put `from esoi import implementation, solution` in the module, `@solution("id")` on
    the interface function and `@implementation("id", "name")` on each alternative (or `register` for a class of another
    package), run `esoi records sync` to write the rows, and fill the text it leaves empty. Table names and declared names are
@@ -103,9 +103,9 @@ new version first (`pip install -U` with the same command as before).
    is compared on calls.
 6. **Promotion.** Put `automatic` in a `promotion` column of `solutions.csv` (add the column) for each solution whose policy lets
    the metric decide; leave it empty to review each proposal printed by `esoi select --promote`.
-7. **Generated READMEs.** Run `esoi check --write-docs` once and commit the `README.md` it writes in each intent folder (rule S8
+7. **Generated READMEs.** Run `esoi readmes` once (`esoi check --write-docs` runs the same code) and commit the `README.md` it writes in each intent folder (rule S8
    keeps them current). A hand-kept summary of the records beside them can go; your own prose about the network stays.
 8. **Check.** `esoi check --strict`.
 
 ---
-*Generated from [docs/guides/migrate-to-intents.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/guides/migrate-to-intents.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/how-to/migrate-to-intents.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/migrate-to-intents.md) in the repository. Edit it there: changes made on the wiki are replaced.*

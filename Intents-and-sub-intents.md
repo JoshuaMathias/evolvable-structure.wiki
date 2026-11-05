@@ -21,11 +21,13 @@ specified as sub-intents, and implementations that build on solutions of this or
 
 ## How a repository records intents
 
-ESOI does not require folders. A repository records its intents as folders, which is the selected implementation of the
-`intent-registry` solution; its rival, records kept beside the code they describe, stays listed beside it in this
-repository's own [records](https://github.com/JoshuaMathias/evolvable-structure/blob/main/esoi/solutions.csv). The specifications stay apart from the code they describe, in
-a structure folder, and esoi helps keep the two in step: the ownership map ties every file to a solution, and the check
-names a file with no solution and a record with no file.
+ESOI does not require folders. A repository records its intents in one of two layouts, both implementations of the `intent-registry`
+solution and both measured by `metric-navigable-records`: the `esoi/` folder below, with every record in the structure folder, or
+[records beside the code](Records-beside-the-code-standard), where each solution's records live once in the folder that holds its
+code and each such folder has a generated README. The measurement selected records beside the code, and this repository's own
+[records](https://github.com/JoshuaMathias/evolvable-structure/blob/main/implementations/python/esoi/README.md) use it; a repository whose build or framework fixes its folder structure keeps
+the `esoi/` folder. Either way esoi helps keep the specifications and the code in step: the ownership map ties every file to a
+solution, and the check names a file with no solution and a record with no file. The layout of the `esoi/` folder:
 
 ```text
 esoi/                       the folder that holds the top intent (the default; `structure/` and `docs/structure/` work when configured)
@@ -51,6 +53,22 @@ esoi/                       the folder that holds the top intent (the default; `
 - Ids are unique across the whole tree, so any link column can name a record in another intent.
 
 When to create one is in [when-to-create-a-sub-intent.md](When-to-create-a-sub-intent).
+
+## How the solutions of an intent fit together
+
+An intent operates through a coherent, evolving set of solutions, and says so in two fields of its `intent.csv`.
+
+- **`solution_coherence`** (required): one paragraph on how all the intent's solutions fit together to accomplish its vision
+  statement. Write it in your own words; `esoi check` prints a note (not an error) for each solution of the intent that the
+  paragraph names neither by name nor by id (write the paragraph in display names; ids are optional handles), and a blank paragraph is reported like any other required field (S28).
+- **`solution_diagram`** (optional): how the solutions connect in the intent's implementation, what is transferred on each edge and
+  in which direction. The records already say most of it: an implementation builds on other solutions through their interfaces, so
+  `esoi diagram` draws the intent's solutions as nodes and, from the solution that provides to the one that builds on it, an edge
+  labelled with the provider's `outputs`, as Mermaid in `diagram.md` (GitHub renders it). Keep the hand-written field for what the
+  interfaces do not say: a flow no implementation declares yet, or why the edges are shaped as they are.
+
+Every solution is motivated by at least one problem of its own intent (rule R3 inside S26); it may also link problems of other
+intents or of the parent's network, but not only those.
 
 ## What has no children
 

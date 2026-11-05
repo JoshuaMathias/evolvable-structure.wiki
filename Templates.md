@@ -7,11 +7,12 @@ intent template in the author's `SKILL.md`; the questions are his words. To chan
 |---|---|
 | [intent.md](Template-Intent), [problem.md](Template-Problem), [ideal.md](Template-Ideal), [solution.md](Template-Solution), [implementation.md](Template-Implementation), [metric.md](Template-Metric) | Write one record of that type (the intent template is the intent's own record) |
 | [intent-layout.md](Template-The-intent-folder) | Lay out an intent as a folder, with sub-intents as subfolders |
+| [solution-folder.md](The-solution-folder-template) | Keep a solution's records in the folder that holds its code (the standard is [records beside the code](Records-beside-the-code-standard)) |
 | [overall-solution-network.md](Overall-solution-network-template) | Legacy two-level layout only: write a repository's overall solution network |
 | [repository-standard.md](Template-The-standard-for-applying-ESOI-in-this-repository) | Start the standard for how your repository applies ESOI |
 | [review-sheet.md](Review-sheet-layout) | Lay the records out as a spreadsheet for review |
 | [metric-run-policy.md](Template-When-metrics-are-run) | Record when your metrics are run, who approves the spend, and when a result is stale |
-| [record-headers/](https://github.com/JoshuaMathias/evolvable-structure/tree/main/docs/templates/record-headers) | Start each record file with the right header row |
+| [record-headers/](https://github.com/JoshuaMathias/evolvable-structure/tree/main/docs/reference/templates/record-headers) | Start each record file with the right header row |
 
 ---
-*Generated from [docs/templates/README.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/README.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/README.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/README.md) in the repository. Edit it there: changes made on the wiki are replaced.*

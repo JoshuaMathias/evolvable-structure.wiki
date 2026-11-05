@@ -47,4 +47,4 @@ A decision, task, recommendation, or component, but all of these can *have* prob
 Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
 
 ---
-*Generated from [docs/templates/problem.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/templates/problem.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/templates/problem.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/problem.md) in the repository. Edit it there: changes made on the wiki are replaced.*
