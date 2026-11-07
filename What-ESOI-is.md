@@ -19,15 +19,7 @@ Fuller definitions, each in the author's words: [intent types](Intents-and-the-f
 
 ## How they fit
 
-```
-Problem  --opposed by-->  Ideal
-   |                        |
-   v                        v
-Solution  <--measured by--  Metric
-   |
-   v
-Implementation A, B, C ...  --> the metric picks the best one
-```
+![How an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](https://github.com/JoshuaMathias/evolvable-structure/raw/main/docs/assets/esoi-structure.svg)
 
 [How the records connect](How-the-records-connect) has the exact links between them.
 
