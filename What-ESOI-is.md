@@ -21,6 +21,8 @@ Fuller definitions, each in the author's words: [intent types](Intents-and-the-f
 
 ![How an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](https://github.com/JoshuaMathias/evolvable-structure/raw/main/docs/assets/esoi-structure.svg)
 
+A network of solutions that solve problems through alternative implementations that iterate towards ideals, measured by metrics.
+
 [How the records connect](How-the-records-connect) has the exact links between them.
 
 ## The loop
