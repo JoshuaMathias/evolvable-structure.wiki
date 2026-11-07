@@ -5,10 +5,10 @@ as a few short kinds of record (the problem, the ideal you want, the solution, t
 them), try more than one way, and let a measurement pick the best. The structure stays steady while the ways of doing
 things improve, and it changes with you when your intent does.
 
-Both AI and humans tend to not be very good at applying structure. With ESOI, AI and humans complement each other in a way that keeps getting better over time.
+It works for anything with an intent and more than one way to serve it: a product, code, a course, a coaching program,
+a team process, a personal schedule.
 
-It works for any conscious intention with more than one way to serve it: a product, code, a course, a coaching program,
-a team process, or a personal schedule. See [What ESOI is](https://github.com/JoshuaMathias/evolvable-structure/wiki/What-ESOI-is).
+![ESOI at a glance: an intent holds a problem, an ideal, a solution, its implementations and the metric that picks the best one](https://github.com/JoshuaMathias/evolvable-structure/raw/main/docs/assets/esoi-structure.svg)
 
 ## Tutorials
 
@@ -23,6 +23,7 @@ Steps for a task you already know you want to do.
 
 - [Apply ESOI by hand](Apply-ESOI-by-hand): a first pass in about an hour, with no tools.
 - [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
+- [Measure structure quality](Measure-structure-quality): `esoi structure-quality` at stage one and two, comparing two structures, how to read the report, the rules S54 to S59, and tightening budgets.
 - [Migrate to intents](Migrate-a-two-level-layout-to-intents): from the two-level overall layout.
 - [Migrate from esoi 0.3 to 0.4](Migrate-a-program-from-esoi-03-to-04): the public API, the commands and where every module went.
 - [Install the skill](Install-the-skill): give an AI agent the principles.
@@ -56,6 +57,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [The ESOI steps](The-ESOI-steps): what to do, in order, from your purpose to choosing by a
   measurement.
 - [The order of building with structure](The-order-of-building-with-structure): hierarchy and visions, then interfaces with the paragraph, diagram, metrics, which implementations to build, implementing, running metrics, and the loop of improvement.
+- [Extend before adding a solution](Extend-before-adding-a-solution): cases, metric stages, arms and flow steps first; the three-part test for a genuinely missing solution.
 - [Intents and the five specification types](Intents-and-the-five-specification-types): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
 - [How the records connect](How-the-records-connect)
@@ -70,6 +72,7 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Choosing by metric](Choosing-by-metric)
 - [What a metric includes](What-a-metric-includes): the checklist (outcome, cost, time, risk gates, robustness, abstention, freshness, evidence quality, checkable cascade, fixed weights) with nine examples, and three ways to lean on other metrics.
 - [A metric must be meaningfully real](A-metric-must-be-meaningfully-real): no scripted stand-ins; creative and limited measures are fine, fake ones are not (rule S31).
+- [Code quality is structure quality](Code-quality-is-structure-quality): scope, size, coupling, reuse, flow, surface and behavior as one balanced number, why a shared kernel is not coupling, the gaming moves tested, the history it was checked against, and what the number cannot tell a reviewer (rules S54 to S59).
 - [A cascade runs one criterion](A-cascade-runs-one-criterion): every stage's metric is one number, kinds of cases are case sources, floors are marked (rules S41 to S44).
 - [The first stage needs no model](The-first-stage-needs-no-model): start a metric's cascade with a free stage that proves the scorer.
 - [Declare, call, measure, promote](Declare): the graceful way to declare alternatives in code and let the metric pick.

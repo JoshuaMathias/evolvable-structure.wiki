@@ -32,7 +32,7 @@ specificity before reading anything else. esoi does not check this: grouping arm
 a word-overlap heuristic over names and descriptions would flag solutions whose arms are merely described differently, so there is no
 rule for it, only this page and the review step.
 
-See also [what belongs where](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application) and [when to create a sub-intent](When-to-create-a-sub-intent).
+See also [extend before adding a solution](Extend-before-adding-a-solution), [what belongs where](What-belongs-in-the-ESOI-library-and-what-stays-in-an-application) and [when to create a sub-intent](When-to-create-a-sub-intent).
 
 ---
 *Generated from [docs/explanation/a-solution-holds-alternatives-of-one-job.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/a-solution-holds-alternatives-of-one-job.md) in the repository. Edit it there: changes made on the wiki are replaced.*

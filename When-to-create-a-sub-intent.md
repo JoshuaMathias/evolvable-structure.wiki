@@ -188,5 +188,7 @@ metric. Neither is a sub-intent.
    inherit the solution's, and list the solutions it builds on.
 6. If an intent has grown unwieldy, look for independent clusters in its network and restructure.
 
+Before creating a solution at all, see [extend before adding a solution](Extend-before-adding-a-solution).
+
 ---
 *Generated from [docs/explanation/when-to-create-a-sub-intent.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/when-to-create-a-sub-intent.md) in the repository. Edit it there: changes made on the wiki are replaced.*

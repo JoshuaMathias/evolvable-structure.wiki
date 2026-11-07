@@ -8,6 +8,7 @@
 
 - [Apply ESOI by hand](Apply-ESOI-by-hand)
 - [Apply ESOI with the Python tools](Apply-ESOI-with-the-Python-tools)
+- [Measure structure quality](Measure-structure-quality)
 - [Migrate to intents](Migrate-a-two-level-layout-to-intents)
 - [Migrate from esoi 0.3 to 0.4](Migrate-a-program-from-esoi-03-to-04)
 - [Install the skill](Install-the-skill)
@@ -41,6 +42,7 @@
 
 - [What ESOI is](What-ESOI-is)
 - [The order of building with structure](The-order-of-building-with-structure)
+- [Extend before adding a solution](Extend-before-adding-a-solution)
 - [Intents and the five specification types](Intents-and-the-five-specification-types)
 - [How the records connect](How-the-records-connect)
 - [A problem says what is true; an ideal says the state you want](A-problem-says-what-is-true-an-ideal-says-the-state-you-want)
@@ -54,6 +56,7 @@
 - [Choosing by metric](Choosing-by-metric)
 - [What a metric includes](What-a-metric-includes)
 - [A metric must be meaningfully real](A-metric-must-be-meaningfully-real)
+- [Code quality is structure quality](Code-quality-is-structure-quality)
 - [A cascade runs one criterion](A-cascade-runs-one-criterion)
 - [The first stage needs no model](The-first-stage-needs-no-model)
 - [Declare, call, measure, promote](Declare)
