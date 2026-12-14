@@ -1,6 +1,6 @@
-# Records beside the code (standard)
+# Specifications beside the code (standard)
 
-A repository that applies ESOI can keep each solution's records in the folder that holds its code, instead of in one `esoi/` folder.
+A repository that applies ESOI can keep each solution's specs in the folder that holds its code, instead of in one `esoi/` folder.
 This page is the standard: the exact layout, which files each kind of folder holds, how names work, what is generated, what each
 README shows, and what `esoi check` reports. It is one of two rival implementations of the solution `intent-registry`: the layout
 in [the intent folder template](Template-The-intent-folder) (`esoi_folder`) and this one (`beside_code`). The metric
@@ -11,25 +11,25 @@ a repository chooses with its own configuration. The fill-in version is [the sol
 
 Both layouts are arms of `intent-registry` and both stay available; a repository chooses in `esoi.toml` (the presence of
 `beside_code` is its choice), and `esoi select intent-registry` shows which arm the measurement favours. Neither depends on Python.
-A record reaches its code only through the code entries of the `artifacts` column (`path`, or `path::symbol`; see [artifacts](Artifacts)), never by importing or a decorator, so a
-JavaScript, TypeScript, Go or mixed repository uses either layout, and folders, READMEs and diagrams come from the records alone. What
+A spec reaches its code only through the code entries of the `artifacts` column (`path`, or `path::symbol`; see [artifacts](Artifacts)), never by importing or a decorator, so a
+JavaScript, TypeScript, Go or mixed repository uses either layout, and folders, READMEs and diagrams come from the specs alone. What
 needs Python is optional and switches on only where the repository declares Python code (`package` in `esoi.toml`): the
-`@solution` and `@implementation` scan (`esoi records sync`), the typed `run(Interface)` call and the one-line entry check
+`@solution` and `@implementation` scan (`esoi specs sync`), the typed `run(Interface)` call and the one-line entry check
 (rule S37). A repository in another language records its own entry call in the solution row, as the first code span of `usage_notes`
 (for example `` `greet("Ada")` ``), and its page shows that call.
 
 | The repository | Use |
 |---|---|
-| Its code can be organized by solution: a library, a service, a package that is free to put a folder where it likes | Records beside the code |
+| Its code can be organized by solution: a library, a service, a package that is free to put a folder where it likes | Specifications beside the code |
 | Its build or framework fixes its folder structure (an app framework, a monorepo with generated or shared folders, generated code), or its code folders must hold only code | The `esoi/` folder |
-| Unsure | Start with the `esoi/` folder and run the metric on both: `esoi run navigable_records --impl esoi_folder` and `--impl beside_code` with `ESOI_GLANCE_ADOPTERS` naming the repository; the layout that passes more solutions is the one to move to (`esoi records place`). |
+| Unsure | Start with the `esoi/` folder and run the metric on both: `esoi run navigable_specs --impl esoi_folder` and `--impl beside_code` with `ESOI_GLANCE_ADOPTERS` naming the repository; the layout that passes more solutions is the one to move to (`esoi specs place`). |
 
-The metric lays the repository out both ways in a temporary tree from the records alone (every folder that holds an implementation's
-code may host records), so it is computed for any repository of any language, and the choice is measured, not assumed.
+The metric lays the repository out both ways in a temporary tree from the specs alone (every folder that holds an implementation's
+code may host specs), so it is computed for any repository of any language, and the choice is measured, not assumed.
 
 ## Opting in
 
-In `esoi.toml`, list the folders (paths or globs from the repository root) that may hold records next to code:
+In `esoi.toml`, list the folders (paths or globs from the repository root) that may hold specs next to code:
 
 ```toml
 [records]
@@ -44,43 +44,43 @@ Nothing else changes in the configuration. Without the key the library reads onl
 esoi/                          the top intent only
   intent.csv
   README.md                    generated: the whole network at a glance, with links to every folder below
-  RECORDS.md                   generated, and editable by a person: the top intent's record as a document (see "Records pages" below)
-  components.csv  waivers.csv  results and other files that are not records: stay here
-mypackage/                     a solution folder (it holds code, records and a generated README)
+  SPECS.md                   generated, and editable by a person: the top intent's spec as a document (see "Specs pages" below)
+  components.csv  waivers.csv  results and other files that are not specs: stay here
+mypackage/                     a solution folder (it holds code, specs and a generated README)
   solutions.csv  implementations.csv  metrics.csv  problems.csv  ideals.csv     only the files it has rows for
   README.md                    generated, never edited
-  RECORDS.md                   generated: every record of the folder as a document with links; its fields may be edited and applied
+  SPECS.md                   generated: every spec of the folder as a document with links; its fields may be edited and applied
   module.py                    the code the implementations name in `artifacts`
-  area/                        a code folder below it, with its own records and README when it holds an implementation
-  sub-intent-id/               a sub-intent beside its code: intent.csv, the same record files, a generated README
+  area/                        a code folder below it, with its own specs and README when it holds an implementation
+  sub-intent-id/               a sub-intent beside its code: intent.csv, the same spec files, a generated README
 ```
 
 A folder is one of three kinds:
 
 | Kind | Marker | Holds |
 |---|---|---|
-| Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no problem, ideal, solution, implementation or metric file once the records are placed: those rows are in the folders beside the code that the top intent owns (the package folder, for the root solutions), and `esoi records where ID` names the file of any record. |
-| Solution folder | any of the five record files, no `intent.csv` | The records of the solutions whose code it holds, and a generated README. Its rows belong to the nearest folder above it that has an `intent.csv`, else the top intent. |
-| Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's solution it implements (it carries that implementation's description, advantages and disadvantages), its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
+| Top intent folder | `intent.csv`, in the structure folder | The top intent's spec and the files that are not specs (components, waivers, results). It holds no problem, ideal, solution, implementation or metric file once the specs are placed: those rows are in the folders beside the code that the top intent owns (the package folder, for the root solutions), and `esoi specs where ID` names the file of any spec. |
+| Solution folder | any of the five spec files, no `intent.csv` | The specs of the solutions whose code it holds, and a generated README. Its rows belong to the nearest folder above it that has an `intent.csv`, else the top intent. |
+| Sub-intent folder | `intent.csv` | A sub-intent: its own spec, its `implements` naming the parent intent's solution it implements (it carries that implementation's description, advantages and disadvantages), its spec files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
 
-A folder with no record file and no `intent.csv` is just code and is not read as records.
+A folder with no spec file and no `intent.csv` is just code and is not read as specs.
 
-## Where each record lives
+## Where each spec lives
 
-Each record lives once, in one folder. `esoi records place` (a dry run without `--apply`) moves every record to the folder below, and
-`esoi records gather` moves them back into the structure folder.
+Each spec lives once, in one folder. `esoi specs place` (a dry run without `--apply`) moves every spec to the folder below, and
+`esoi specs gather` moves them back into the structure folder.
 
-| Record | Lives in |
+| Spec | Lives in |
 |---|---|
 | Implementation | The listed folder at or above the folder of the first code file its `artifacts` name, the nearest one. |
 | Solution | The lowest listed folder that holds the code of all its implementations. One code folder: that folder. Code in two folders: the folder above both. So its spec and its code are in the same folder or one link apart. |
 | Metric | With its solutions: the lowest listed folder that holds them all. |
 | Problem | With its solutions, likewise. |
 | Ideal | With its problems, likewise. |
-| A record with no code to follow | Stays where it is. |
+| A spec with no code to follow | Stays where it is. |
 
 A row never leaves the intent that owns it: the rows in and below a sub-intent folder belong to that sub-intent, and `place` skips any
-move that would change the owner. An id is unique across the whole tree, so a link in one folder may name a record in another.
+move that would change the owner. An id is unique across the whole tree, so a link in one folder may name a spec in another.
 
 ## Forms of implementation
 
@@ -108,26 +108,26 @@ selected implementation and links to every folder; a program that wants one tabl
 spec index (`esoi spec index`), not a CSV file.
 
 `esoi readmes` (also `esoi check --write-docs`) writes `README.md` in the top intent folder, in every sub-intent folder and in every
-solution folder. Rule S8 reports a page that is out of date. A README is never edited: edit the records and generate again.
+solution folder. Rule S8 reports a page that is out of date. A README is never edited: edit the specs and generate again.
 
-## Records pages
+## Specs pages
 
-Every folder that holds records also gets `RECORDS.md`: all of its records as one document, each field written `**Name**: text`, every id
-that names another record a link to its section, so a person reads and navigates the tree on GitHub. Unlike a README it may be edited: change
-a field on the page, run `esoi records apply`, and the CSV file changes in that cell only. `esoi check --write-docs` regenerates the pages
-the records changed and never over an unapplied edit. The format, the commands and the findings are in [the records page reference](The-records-page);
-the steps are in [Edit records on a page](Edit-records-on-a-page). To find one record without a page, `esoi records where ID` names its file and row.
+Every folder that holds specs also gets `SPECS.md`: all of its specs as one document, each field written `**Name**: text`, every id
+that names another spec a link to its section, so a person reads and navigates the tree on GitHub. Unlike a README it may be edited: change
+a field on the page, run `esoi specs apply`, and the CSV file changes in that cell only. `esoi check --write-docs` regenerates the pages
+the specs changed and never over an unapplied edit. The format, the commands and the findings are in [the specs page reference](The-specifications-page);
+the steps are in [Edit specs on a page](Edit-specifications-on-a-page). To find one spec without a page, `esoi specs where ID` names its file and row.
 
 ## Arms whose code lives in an `impls` folder
 
-An implementation's code may live in a folder of arms, `<evaluation_dir>/*/impls` by default, while its record belongs to the
-intent that owns it (a sub-intent folder beside the package code). `esoi records place` never moves a record out of its intent,
-so such a folder holds no records. Instead it is covered by a README that `esoi readmes` generates in it: a table of the arms
+An implementation's code may live in a folder of arms, `<evaluation_dir>/*/impls` by default, while its spec belongs to the
+intent that owns it (a sub-intent folder beside the package code). `esoi specs place` never moves a spec out of its intent,
+so such a folder holds no specs. Instead it is covered by a README that `esoi readmes` generates in it: a table of the arms
 whose code it holds, each with its code, and a link to the README of every owning intent. The page says it is generated and is
 kept current by rule S8 once written. A README in that folder that `esoi readmes` did not write is left alone and covers it.
 
 More folders are named under `[records] arm_folders` (globs from the repository root). Only a folder matching those patterns
-that holds no records of its own, is not at or around the row's folder and whose rows have a known owning intent is covered;
+that holds no specs of its own, is not at or around the row's folder and whose rows have a known owning intent is covered;
 arms anywhere else, or of no known owner, are still reported. The link distance of a solution's code in such a folder is measured
 through the owner link: one past the folder that holds the row.
 
@@ -154,17 +154,17 @@ as more than one link apart. Python only: the imports are read from the syntax t
 | Generated note | The last line of the page, not the first: generated from the CSV files in the folder by `esoi readmes`; edit the CSV files, not the page |
 | Metrics | Each metric of the folder with the implementation that leads it in the results log |
 | Problems and ideals | One line each |
-| Implemented by | Under each solution, the files that implement it, linked, generated from the records, the declarations and the ownership map |
+| Implemented by | Under each solution, the files that implement it, linked, generated from the specs, the declarations and the ownership map |
 | Where to go next | Up to the folder above (or the intent), down to each folder below it, out to the repository's top README |
 
 The page states finished truth only (no `unconfirmed` marker, no em dash, no machine path), as in
 [the intent README standard](The-README-of-an-intent-folder-standard), which also describes the README of the top intent and of a sub-intent. The top
-intent's README gains one line, "Records beside the code", that links to each solution folder it owns.
+intent's README gains one line, "Specifications beside the code", that links to each solution folder it owns.
 
 ## What is measured
 
-The metric `metric-navigable-records` (component `navigable_records`) runs one case per solution of this repository and of the
-adopting repositories (named by `ESOI_GLANCE_ADOPTERS`). Each arm lays the repository's records out its own way in a temporary tree
+The metric `metric-navigable-records` (component `navigable_specs`) runs one case per solution of this repository and of the
+adopting repositories (named by `ESOI_GLANCE_ADOPTERS`). Each arm lays the repository's specs out its own way in a temporary tree
 (the code is not copied, only an empty file where each implementation says its code is) and the same checks score the tree:
 
 - `together`: the folder holding the solution's row and the folder of each implementation's code are the same folder or one link
@@ -173,9 +173,9 @@ adopting repositories (named by `ESOI_GLANCE_ADOPTERS`). Each arm lays the repos
   row, naming it, is within 3 clicks;
 - `implemented`: the page that names the solution links, in one hop, to each file that holds its implementations (a code file, or the
   reference or registry file an implementation names);
-- `unduplicated`: none of the solution's records is kept in two places;
+- `unduplicated`: none of the solution's specs is kept in two places;
 - `readme`: every folder that holds the code of one of its implementations has a `README.md`;
-- `pure`: laying the records out again writes the same pages.
+- `pure`: laying the specs out again writes the same pages.
 
 The first stage needs no model. The selection rule chooses the arm that passes more cases, and says whether that is significant or a
 best guess.
@@ -187,15 +187,15 @@ next action. A waiver excuses one key.
 
 | Finding | Next action |
 |---|---|
-| A solution's spec is in one folder and its code in a folder more than one link apart | `esoi records place --apply`, or list the folder that holds the code under `beside_code` |
-| A folder holds the code of an implementation but has no `README.md` | `esoi records place --apply` (it moves the records there and writes the page), or list the folder under `beside_code` (or under `arm_folders` when the record belongs to an intent elsewhere) |
+| A solution's spec is in one folder and its code in a folder more than one link apart | `esoi specs place --apply`, or list the folder that holds the code under `beside_code` |
+| A folder holds the code of an implementation but has no `README.md` | `esoi specs place --apply` (it moves the specs there and writes the page), or list the folder under `beside_code` (or under `arm_folders` when the spec belongs to an intent elsewhere) |
 | A folder of arms owned by an intent has no generated `README.md` yet | `esoi readmes` |
 | A solution's code is in a shared layer the intent's code does not reach | Import or wire it from the intent's code, move the code, or record the solution where the code is |
-| A record is kept in two places | Delete the copies that are not in the folder that holds its code |
+| A spec is kept in two places | Delete the copies that are not in the folder that holds its code |
 | A reference or registry lists a path that does not resolve, or a registry row does not exist | Correct or remove the entry (also reported where `[rules.S40] enabled = true` without `beside_code`) |
 | Code declares a solution but the registry that lists its implementations leaves it out | Add the file to the registry |
 
-How to adopt it, step by step: [keep records beside the code](Keep-records-beside-the-code).
+How to adopt it, step by step: [keep specs beside the code](Keep-specifications-beside-the-code).
 
 ---
-*Generated from [docs/reference/records-beside-code.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/records-beside-code.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/specs-beside-code.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/specs-beside-code.md) in the repository. Edit it there: changes made on the wiki are replaced.*

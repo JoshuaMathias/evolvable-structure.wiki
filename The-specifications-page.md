@@ -1,21 +1,21 @@
-# The records page
+# The specifications page
 
-Every folder that holds records (the structure folder, each intent folder, each solution folder beside the code) has a `RECORDS.md`: all of
-its records as one document that a person reads, follows links through and edits. The CSV files stay what code reads; the page is generated
-from them and written back to them by `esoi records apply`. The solution is `specification-correction` (its implementation `records_page`).
+Every folder that holds specs (the structure folder, each intent folder, each solution folder beside the code) has a `SPECS.md`: all of
+its specs as one document that a person reads, follows links through and edits. The CSV files stay what code reads; the page is generated
+from them and written back to them by `esoi specs apply`. The solution is `specification-correction` (its implementation `specs_page`).
 
 ## What a page holds
 
 ```
-# Records of <folder>
+# Specifications of <folder>
 **Go to**: overview README, parent intent, sub-intents (links)
-## Intent          the intent's record (only where the folder holds intent.csv)
+## Intent          the intent's spec (only where the folder holds intent.csv)
 ## Problems  ## Ideals  ## Solutions  ## Implementations  ## Metrics     only the kinds the folder has rows for
-### <record id>    one section per record: the heading is the id, so a link to a record never changes
-<!-- esoi-base: name=1a2b3c4d ... -->    hidden: the hash of each field the page last made equal to the records
+### <spec id>    one section per spec: the heading is the id, so a link to a spec never changes
+<!-- esoi-base: name=1a2b3c4d ... -->    hidden: the hash of each field the page last made equal to the specs
 **Name**: text
 **Solution ids**:
-- [some-solution](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/other/RECORDS.md#some-solution) (Its name)
+- [some-solution](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/other/SPECS.md#some-solution) (Its name)
 > Not filled in (add a line such as `**Constraints**: text` to fill one): Constraints, Impediment.
 ```
 
@@ -28,18 +28,18 @@ Reading is case blind and takes `**Name:**` as well, a leading `-` or `*`, and a
 |---|---|
 | One line of text | `**Name**: text`. A person may reflow it over several lines: the lines are joined with one space, so a line break never reaches the one-paragraph cell. |
 | Several lines (a `knowledge` cell grows one dated line at a time) | A bullet list, one line per item; a bullet (`-`, `*`, `+`) is removed on reading, a line starting `1.` is kept as written. |
-| A list column (`*_ids`, `implementations`, `delegates_to`) | A bullet list of links, each id a link to its record when the record exists, with its name in parentheses (ignored on reading). A plain id, several ids in one item separated by `;`, or a list written on one line are read too. |
-| A single id column (`solution_id`, `selected`, `sub_intent`, `implements` ...); `artifacts` is a list of references (see [artifacts](Artifacts)) | The id as a link when it names a record or a file. |
+| A list column (`*_ids`, `implementations`, `delegates_to`) | A bullet list of links, each id a link to its spec when the spec exists, with its name in parentheses (ignored on reading). A plain id, several ids in one item separated by `;`, or a list written on one line are read too. |
+| A single id column (`solution_id`, `selected`, `sub_intent`, `implements` ...); `artifacts` is a list of references (see [artifacts](Artifacts)) | The id as a link when it names a spec or a file. |
 | `milestones` (`1. a 2. b`) and `cascading_conditionals` (`a > b`) | One item per milestone or stage, joined back with the separator. |
 | Empty and required by the template | The name with nothing after it, so a person sees what can be filled. |
-| Empty and optional | Named in one `>` line at the end of the record; write `**Name**: text` to fill it. |
+| Empty and optional | Named in one `>` line at the end of the spec; write `**Name**: text` to fill it. |
 | Not filled in and then removed from the page | An absent field is an empty one. |
 
-Reading a page back gives every cell exactly (the tests read every record of this repository and compare), so an untouched page is never a change.
+Reading a page back gives every cell exactly (the tests read every spec of this repository and compare), so an untouched page is never a change.
 
 ## Links and generated lines
 
-Every id that names another record is a relative link to its heading, on the same page (`#id`) or another (`../x/RECORDS.md#id`); GitHub's
+Every id that names another spec is a relative link to its heading, on the same page (`#id`) or another (`../x/SPECS.md#id`); GitHub's
 anchor rules apply (lower case, punctuation dropped, so `a:b` is `#ab`). An intent page links its parent and sub-intents. A sub-intent that
 implements a solution is linked from the solution's implementation list to the sub-intent's section. Each solution shows a line
 
@@ -54,14 +54,14 @@ implementation is selected yet." When an intent's page lists its solutions, each
 ## Knowledge and edge fields
 
 A solution's **Knowledge** is shown as a short list, one bullet per item, the claim first and a compact tail `*(kind; source)*`, with the item's id in a hidden
-comment; editing a bullet edits its row of `knowledge.csv` (the standard for writing an item is in [knowledge records](Knowledge-records)).
+comment; editing a bullet edits its row of `knowledge.csv` (the standard for writing an item is in [knowledge specs](Knowledge-specs)).
 
-An **edge field** belongs to one link, not to either record: the template gives a solution's link to a metric, and its link to an ideal, an optional
+An **edge field** belongs to one link, not to either spec: the template gives a solution's link to a metric, and its link to an ideal, an optional
 *Limitations*. On the page it is a nested bullet under the linked item:
 
 ```
 **Metric ids**:
-- [metric-a](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/x/RECORDS.md#metric-a) (Its name)
+- [metric-a](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/x/SPECS.md#metric-a) (Its name)
   - **Limitations**: What about the solution's measures of success this metric does not measure.
 ```
 
@@ -73,11 +73,11 @@ so a later edge field on another link needs no new code. Through [the remote ada
 
 ## Applying edits
 
-`esoi records apply` compares, for each field of each record, three values: the CSV cell, the page text and the hash in the hidden comment (what the two
+`esoi specs apply` compares, for each field of each spec, three values: the CSV cell, the page text and the hash in the hidden comment (what the two
 were when the page was last made). A field changed on the page only is a person's edit and is written to the CSV file (only that cell; the file's
-`reviewed_by` column, when it has one, is set to `person <date>`, or `ai <date>` with `--by ai`). A field changed in the records only is a stale
+`reviewed_by` column, when it has one, is set to `person <date>`, or `ai <date>` with `--by ai`). A field changed in the specs only is a stale
 page, regenerated. A field changed on both sides is a conflict: neither side is changed, both texts are listed, and `--prefer page` or
-`--prefer records` settles it. `--dry-run` writes nothing. A section headed `### new` (or `### New: a name`) under a kind's heading is a new record: it
+`--prefer records` settles it. `--dry-run` writes nothing. A section headed `### new` (or `### New: a name`) under a kind's heading is a new spec: it
 gets an id in the naming form of its kind (`prob-<name>`, `ideal-<name>`, `metric-<name>`, a solution's name, an implementation's `<solution>:<name>`),
 a row in that kind's file in this folder, and a new implementation is listed in its solution's `implementations`. A field name that is not a column,
 a heading that is neither an id of the page nor `new`, and text outside any field are reported by name and line and are not applied.
@@ -86,14 +86,14 @@ a heading that is neither an id of the page nor `new`, and text outside any fiel
 
 | Command | Does |
 |---|---|
-| `esoi records where ID` | the file, row and page section of a record (an intent id too) |
-| `esoi records show ID [--out FILE]` | the record as a document, the form of a page section |
-| `esoi records set ID FIELD VALUE` | change one field wherever the row lives (`--from-file FILE` for long text; an unknown field is refused with the valid ones; `;` between the entries of a list) |
-| `esoi records edit ID [--file FILE]` | change a record in `$VISUAL` or `$EDITOR`, or from the document `show --out` wrote; only the fields changed in the text are written |
-| `esoi records pages [--check]` | write the pages the records changed (never over an unapplied edit), or list what is out of date |
-| `esoi records apply [--prefer page\|records] [--dry-run] [--by person\|ai] [--replace-human]` | write a person's edits on the pages into the CSV files, then regenerate |
+| `esoi specs where ID` | the file, row and page section of a spec (an intent id too) |
+| `esoi specs show ID [--out FILE]` | the spec as a document, the form of a page section |
+| `esoi specs set ID FIELD VALUE` | change one field wherever the row lives (`--from-file FILE` for long text; an unknown field is refused with the valid ones; `;` between the entries of a list) |
+| `esoi specs edit ID [--file FILE]` | change a spec in `$VISUAL` or `$EDITOR`, or from the document `show --out` wrote; only the fields changed in the text are written |
+| `esoi specs pages [--check]` | write the pages the specs changed (never over an unapplied edit), or list what is out of date |
+| `esoi specs apply [--prefer page\|records] [--dry-run] [--by person\|ai] [--replace-human]` | write a person's edits on the pages into the CSV files, then regenerate |
 
-After `set` and `edit` the cheap record checks that name the record are printed; advisory findings never undo the write. The row locator and writer
+After `set` and `edit` the cheap spec checks that name the spec are printed; advisory findings never undo the write. The row locator and writer
 are one public module, `esoi.structure.intent_registry.rowedit` (`locate`, `edit_row`, `add_row`, `remove_row`, `set_fields`, `new_id`), shared with
 `esoi select --promote` and `esoi admit`.
 
@@ -101,13 +101,13 @@ are one public module, `esoi.structure.intent_registry.rowedit` (`locate`, `edit
 
 | Finding | Meaning | Run |
 |---|---|---|
-| `has N change(s) a person made that are not applied to the records` | the page was edited | `esoi records apply` |
-| `field(s) changed on the page and in the records` | a conflict | `esoi records apply --prefer page` or `--prefer records` |
-| `out of date, the records changed` | the page is stale | `esoi check --write-docs` |
-| `missing` | the folder has records and no page yet | `esoi check --write-docs` |
+| `has N change(s) a person made that are not applied to the specs` | the page was edited | `esoi specs apply` |
+| `field(s) changed on the page and in the specs` | a conflict | `esoi specs apply --prefer page` or `--prefer records` |
+| `out of date, the specs changed` | the page is stale | `esoi check --write-docs` |
+| `missing` | the folder has specs and no page yet | `esoi check --write-docs` |
 | a line naming a field, heading or text it cannot apply | unreadable text | fix it on the page |
 
 `esoi check --write-docs` applies clean one-sided edits first, then regenerates; conflicts are listed and left.
 
 ---
-*Generated from [docs/reference/records-page.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/records-page.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/specs-page.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/specs-page.md) in the repository. Edit it there: changes made on the wiki are replaced.*

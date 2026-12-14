@@ -1,6 +1,6 @@
-# Knowledge records
+# Knowledge specs
 
-One row per piece of knowledge a solution's definition or implementations rest on, in `knowledge.csv` in a records folder beside
+One row per piece of knowledge a solution's definition or implementations rest on, in `knowledge.csv` in a specs folder beside
 `problems.csv`. A row may serve several solutions; a solution's `knowledge` cell becomes the list of its rows
 (`knowledge.csv: k-cards-1;k-cards-2`).
 
@@ -11,7 +11,7 @@ One row per piece of knowledge a solution's definition or implementations rest o
 | `knowledge_id` | a stable id, `k-<solution id>-<n>` by default |
 | `claim` | one sentence |
 | `kind` | assumption, best guess, evidence, theory, perspective or lesson |
-| `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>` (each letter as [the public evidence grade](Use-public-evidence-beside-your-own-results#the-grade-in-short) defines it), `person:<who>, <date>: "<their words>"`, `mistake:<record id>`, or free text (the weakest) |
+| `source` | `result:<component>/<arm>@<date>`, `url:<address> grade <A-D>` (each letter as [the public evidence grade](Use-public-evidence-beside-your-own-results#the-grade-in-short) defines it), `person:<who>, <date>: "<their words>"`, `mistake:<spec id>`, or free text (the weakest) |
 | `solution_ids` | the solutions it informs, `;`-separated |
 | `status` | active, superseded, contradicted or expired |
 | `status_by` | what superseded or contradicted it |
@@ -19,7 +19,7 @@ One row per piece of knowledge a solution's definition or implementations rest o
 | `expiration` | the date it must be re-confirmed by (optional) |
 | `investigation_id` | the investigation that found it, a row of `investigations.csv` (optional; [knowledge search standard](Knowledge-search-standard)) |
 
-A repository that lists its record files in a component's `path` (rule S1) and excludes them from `code_paths` (so editing a record
+A repository that lists its spec files in a component's `path` (rule S1) and excludes them from `code_paths` (so editing a spec
 does not make a result stale) lists `**/knowledge.csv` the same way.
 
 ## How an item is written (the standard)
@@ -33,7 +33,7 @@ Knowledge is a short list for people: what is known that informs the solution, o
    the library's addition for knowledge that came from a recorded mistake.
 3. **A source** a reader can follow: the author and year, a result, a link with its grade, a person's words, or "chosen by the author" for an assumption.
 
-On the records page a solution's knowledge is that list, one bullet per item, the claim first and a compact tail for the kind and source:
+On the specs page a solution's knowledge is that list, one bullet per item, the claim first and a compact tail for the kind and source:
 
 ```
 - A measurement is worth running only when what it could change in the decision is worth more than it costs. *(theory; Value of information: Howard, 1966)* <!-- k-example-2 -->
@@ -41,7 +41,7 @@ On the records page a solution's knowledge is that list, one bullet per item, th
 
 The comment holds the id of the item's row, so editing the claim, the kind or the source on the page changes that row; a bullet with no id is a new item
 (`k-<solution id>-<n>`), and a bullet taken away is unlinked from the solution (the row stays, for other solutions and for history).
-See [the records page](The-records-page).
+See [the specs page](The-specifications-page).
 
 ## Commands
 
@@ -75,4 +75,4 @@ Each row has a source, a known kind, status and solution; an active row past its
 flagged when a newer result of the same arm departs from it by a tenth or more. Waive one row by its id.
 
 ---
-*Generated from [docs/reference/knowledge-records.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/knowledge-records.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/reference/knowledge-specs.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/knowledge-specs.md) in the repository. Edit it there: changes made on the wiki are replaced.*

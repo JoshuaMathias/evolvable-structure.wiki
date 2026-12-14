@@ -1,11 +1,11 @@
-# Keep an intent's records in step with a remote copy
+# Keep an intent's specifications in step with a remote copy
 
-Use this when people edit an intent's records in another system (a shared document, a database, a hosted tool) and the repository must stay in step
+Use this when people edit an intent's specifications in another system (a shared document, a database, a hosted tool) and the repository must stay in step
 with them. The contract and the merge rules are in [the remote sync reference](Remote-sync).
 
 1. **Write an adapter in your own repository**: a module with `factory(options, root)` that returns an object with `columns`, `read`, `create`,
    `update`, `remove` and `update_intent`. `FolderAdapter` in `esoi.understanding.remote_copy_sync.remote_adapter` is a complete small example; copy its shape.
-   Let `read` return the local id a record was created from (`local_id`) when your system can store it: that makes a lost state file recoverable.
+   Let `read` return the local id a specification was created from (`local_id`) when your system can store it: that makes a lost state file recoverable.
 2. **Name it** in `esoi.toml`: `[remote] adapter = "yourpackage.remote:factory"` and its options under `[remote.options]`. Check that the state file
    (default `.esoi_remote_state.json`) is in `.gitignore`.
 3. **Look first**: `esoi remote status` prints what differs and what each direction would do, and writes nothing. With no state yet it prints the
@@ -18,4 +18,4 @@ with them. The contract and the merge rules are in [the remote sync reference](R
 Columns your system does not hold stay in the CSV files untouched; columns it computes are listed by `derived_columns` and are only pulled.
 
 ---
-*Generated from [docs/how-to/sync-records-with-a-remote-copy.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/sync-records-with-a-remote-copy.md) in the repository. Edit it there: changes made on the wiki are replaced.*
+*Generated from [docs/how-to/sync-specs-with-a-remote-copy.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/how-to/sync-specs-with-a-remote-copy.md) in the repository. Edit it there: changes made on the wiki are replaced.*

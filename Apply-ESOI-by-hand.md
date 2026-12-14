@@ -8,7 +8,7 @@ This guide is a short first pass through [the steps](The-ESOI-steps): section 1 
 20 to 23. It leaves out step 15 (review from other perspectives), so do that before relying on the result. When you
 have more than an hour, follow the steps themselves.
 
-Once the records are CSV files in a repository, a person can edit them as a page: see [Edit the records where you work](Edit-the-records-where-you-work).
+Once the specifications are CSV files in a repository, a person can edit them as a page: see [Edit the specifications where you work](Edit-the-specifications-where-you-work).
 
 ## 1. Write the intent (about twenty minutes)
 
@@ -24,7 +24,7 @@ the intent, and a sub-intent only for an opportunity (see [when-to-create-a-sub-
 
 Pick one part of the work. Copy [solution.md](Template-Solution) and answer every question. Copy
 [problem.md](Template-Problem), [ideal.md](Template-Ideal), [implementation.md](Template-Implementation)
-and [metric.md](Template-Metric) as needed, once per record. Link them: the solution names its problems, ideals,
+and [metric.md](Template-Metric) as needed, once per specification. Link them: the solution names its problems, ideals,
 metric and implementations, and each of those names the solution back. If the part builds on a solution somewhere else,
 write that solution's id on the implementation.
 
@@ -33,7 +33,7 @@ write that solution's id on the implementation.
 Write five to ten cases: an input and what a good output looks like. Run each implementation on them, by hand if need be,
 and record one row in a results table with the date, the implementation, cases passed out of cases run, the version of the
 thing measured, and a short fingerprint of the case file (a file hash, or a version number you bump when cases change).
-The columns are in [record-headers/results.csv](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/record-headers/results.csv).
+The columns are in [spec-headers/results.csv](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/spec-headers/results.csv).
 
 ## 4. Decide and write it down
 
@@ -44,7 +44,7 @@ keeping it anyway until a named decision. Put that in `selected` and `selected_b
 
 - Add a row to the results table each time an implementation or the cases change.
 - Review the intent's vision statement, problems and ideals when direction changes, and the results when something is rerun.
-- Use [review-sheet.md](Review-sheet-layout) to lay the records out as a spreadsheet for someone else to review.
+- Use [review-sheet.md](Review-sheet-layout) to lay the specifications out as a spreadsheet for someone else to review.
 - Copy [repository-standard.md](Template-The-standard-for-applying-ESOI-in-this-repository) once the shape has settled, and keep it short.
 
 When the files multiply, move to [the tools](Apply-ESOI-with-the-Python-tools), which check that links agree, that every file has an
