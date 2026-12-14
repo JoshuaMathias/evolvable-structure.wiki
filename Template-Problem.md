@@ -1,6 +1,6 @@
 # Problem (template)
 
-> A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
+> A current state, challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 
@@ -8,31 +8,43 @@ Copy this file once per record. Answer every question; leave none empty. Give th
 
 <!-- the record's id -->
 
-## Problem
+## Name
 
-_What is the problem?_
+_What's a phrase that would remind you of this problem?_
+
+<!-- your answer -->
+
+## Description
+
+_What is the problem? (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 
 ## Who has it
 
-_Who or what type of person has the problem?_
+_Who or what has the problem?_
 
 <!-- your answer -->
 
-## Why it matters
+## Significance
 
-_Why does this problem matter?_
-
-<!-- your answer -->
-
-## Why hard
-
-_Why is the problem hard to resolve?_
+_Why does this problem matter and what is the size or degree of impact?_
 
 <!-- your answer -->
 
-## Existing attempts
+## Impediment
+
+_Why was the problem not already resolved?_
+
+<!-- your answer -->
+
+## Constraints
+
+_What do solutions to this problem have to satisfy?_
+
+<!-- your answer -->
+
+## Workarounds
 
 _What solutions or workarounds already attempt to address the problem?_
 
@@ -44,7 +56,7 @@ A decision, task, recommendation, or component, but all of these can *have* prob
 
 ## Connects to
 
-Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
+Ideals that oppose at least one aspect of the problem Solutions that would solve at least one aspect of the problem
 
 ---
 *Generated from [docs/reference/templates/problem.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/problem.md) in the repository. Edit it there: changes made on the wiki are replaced.*

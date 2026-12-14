@@ -16,18 +16,24 @@ implementations/python/esoi/
   solutions.csv implementations.csv metrics.csv problems.csv ideals.csv   the root and the four container solutions
 ```
 
+The top intent's own record is `esoi/intent.csv`; its problems, ideals, solutions, implementations and metrics are the rows in the package
+folder above (the root solution and the four containers), and in each solution's folder below it, because every record lives once, beside the
+code it describes. The `esoi/` folder therefore holds no record file besides `intent.csv`. `esoi records where ID` names the file and row of any
+record, `esoi records show ID` prints it as a document, and each folder's `RECORDS.md` shows and edits all of its records (see
+[the records page reference](The-records-page)). A person who only reads the wiki starts at [Edit the records where you work](Edit-the-records-where-you-work).
+
 ## The rule
 
 A container folder holds one folder for each of its second-level solutions, an `intent.csv` (the container is a sub-intent of
 the top intent), its own `solutions.csv` and the other record files where they have rows, the generated `README.md` (an intent page lists its children with their kinds; a leaf solution page lists only its implementations) and
 `diagram.md`, its `interface.py` (the Protocol of the container, entry `review`) and its `flow.py`, which holds the container's
-`composition` arm: the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
+arm named by the sub-intent's id (the sub-intent is the implementation of its parent's solution): the order in which it calls its parts, each one a typed `Lazy` need on the part's interface.
 
 A solution's folder holds its records, the generated `README.md`, its `interface.py` (the Protocol the solution declares with
-`@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `filepath`. A solution that a
+`@solution`, and the arm it ships) and the code of its arms, beside the records that name them in `artifacts`. A solution that a
 second-level solution's selected implementation names in `uses_solution_ids` is a third-level solution and has its own folder
 inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_for_ai/esoi_behaviour_judge`,
-`intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,
+`spec_search/word_ranking`, `intent_registry/template_sync`, `intent_registry/specify_from_code`, `measurement_harness/discriminating_cases`,
 `when_metrics_are_run/know_what_a_result_measures` and `when_metrics_are_run/public_evidence`.
 
 - A container's id carries the prefix `esoi-` (`esoi-understanding`, `esoi-structure`, `esoi-optimization`, `esoi-runtime`),
@@ -36,7 +42,8 @@ inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_fo
 - Helper code that belongs to no arm of its own sits in the lowest folder that all its users share, with a plain name
   (`runtime/assemble_by_name/environment_needs/`, `runtime/assemble_by_name/installation/`).
 - Evaluation components stay in `implementations/python/evaluation/components/`, and a record whose arm lives there stays in the
-  folder of its solution.
+  folder of its solution. The fixtures several components share (synthetic repositories, model arms) have one home,
+  `implementations/python/evaluation/components/shared_fixtures/`, with `interface.py` as the way in.
 - The rules of Structure Check stay together under `structure/structure_check/rules/`, because Structure Check owns the rule
   set.
 
@@ -46,7 +53,7 @@ inside it: `the_standard/the_steps`, `the_standard/skill_distribution`, `esoi_fo
 |---|---|
 | `docs-and-templates` (Documentation and Templates) | an arm of `the-standard`, with its metric |
 | `structure-rules` (Structure Rules) | `structure-check` holds the rule set, `structure-budget` holds rule admission and pruning; `structure-check` is again named Structure Check |
-| `spec-index` (Specification Index) | the lexical first stage of `spec-search`, its two arms and its metric are Spec Search's |
+| `spec-index` (Specification Index) | `word-ranking` (Word ranking), a solution of its own that the staged search of `spec-search` begins from, with its two arms and its metric; the index it ranks stays in `spec_search/spec_index.py` |
 | `runtime-selection` (Selection at Run Time) | `implementation-selection`, with its selector as an arm and its metric merged into resolution correctness |
 
 ## Where things went
@@ -89,12 +96,12 @@ code. Modules that were later split into several files keep their first name as 
 | `check.py` | `structure/structure_check/check.py` |
 | `coherence.py` | `structure/structure_check/coherence.py` |
 | `hygiene.py` | `structure/structure_check/hygiene.py` |
-| `ratchet.py` | `structure/structure_budget/ratchet.py` |
+| `ratchet.py` | `structure/structure_check/ratchet.py` |
 | `harness.py` | `optimization/measurement_harness/harness.py` |
 | `hermetic.py` | `optimization/measurement_harness/hermetic.py` |
 | `expect.py` | `optimization/measurement_harness/expect.py` |
 | `cassette.py` | `optimization/measurement_harness/cassette.py` |
-| `run_log.py` | `optimization/measurement_harness/run_log.py` |
+| `run_log.py` | `optimization/when_metrics_are_run/run_log.py` |
 | `balance.py` | `optimization/measurement_harness/balance.py` |
 | `access.py` | `optimization/measurement_harness/access.py` |
 | `run_guards.py` | `optimization/when_metrics_are_run/run_guards.py` |
@@ -104,7 +111,7 @@ code. Modules that were later split into several files keep their first name as 
 | `leaderboard.py` | `optimization/leaderboard/leaderboard.py` |
 | `stats.py` | `optimization/leaderboard/stats.py` |
 | `cascade.py` | `optimization/leaderboard/cascade.py` |
-| `circumstances.py` | `optimization/leaderboard/circumstances.py` |
+| `circumstances.py` | `structure/intent_registry/circumstances.py` |
 | `evidence_table.py` | `optimization/leaderboard/evidence_table.py` |
 | `promote.py` | `optimization/promote_the_winner/promote.py` |
 | `metric_meter.py` | `optimization/keep_metric_record/metric_meter.py` |
@@ -121,7 +128,7 @@ code. Modules that were later split into several files keep their first name as 
 | `installer.py` | `runtime/assemble_by_name/installer.py` |
 | `consumer.py` | `runtime/consumer_check/consumer.py` |
 | `follow.py` | `runtime/consumer_check/follow.py` |
-| `foundation.py` | `runtime/consumer_check/foundation.py` |
+| `foundation.py` | `optimization/measurement_harness/foundation_parts.py`, `optimization/when_metrics_are_run/know_what_a_result_measures/builds_on.py` and `optimization/leaderboard/inherited_gate.py` |
 | `runtime.py` | `runtime/implementation_selection/declare.py` |
 | `rules/` | `structure/structure_check/rules/` |
 

@@ -1,6 +1,6 @@
 # When metrics are run (policy template)
 
-A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, disadvantages), so it lives in the solution that governs the metrics.
+A Metric is what gets run, and when to run it is itself a solution: it has a problem, ideals, alternative implementations and a metric of its own. Record yours as a small ESOI network that the repository's other records link to. Nothing here adds a field to the intent template: timing is not a field of the Metric template (name, purpose, record, limitations), so it lives in the solution that governs the metrics.
 
 Read [when-metrics-are-run.md](When-metrics-are-run) first.
 
@@ -36,7 +36,25 @@ For this policy: Which Metric records it governs, and which runs it deliberately
 
 ### Approach
 
-_An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded like a responsibility)._
+_An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.)_
+
+<!-- your answer -->
+
+### Application question
+
+_What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields._
+
+<!-- your answer -->
+
+### Application answer
+
+_Application Answer_
+
+<!-- your answer -->
+
+### Certainty
+
+_Certainty_
 
 <!-- your answer -->
 
@@ -46,9 +64,17 @@ _What type of use cases is the solution intentionally avoiding, which exclusions
 
 <!-- your answer -->
 
+### Measures of success
+
+_What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions._
+
+For this policy: How you would know the policy works: decisions backed by current results, spend inside the budget, no stale result found late.
+
+<!-- your answer -->
+
 ### Milestones
 
-_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
+_What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed._
 
 For this policy: The policy's priorities in order, each a value of a metric, such as the share of metrics with a result at the current commit. A milestone may carry an end condition (when it stops being a priority and is archived) and a target completion time (when it is planned to be reached); they are separate, and each is written only when it is known. A budget shared by many intents is specified once in its own intent, not as a milestone here.
 
@@ -59,14 +85,6 @@ For this policy: The policy's priorities in order, each a value of a metric, suc
 _What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations._
 
 For this policy: What informed it: how noisy the metrics are, what a run costs, how fast the measured code changes, how often the models or prices behind a metric change.
-
-<!-- your answer -->
-
-### Measures of success
-
-_What would indicate the solution is successful? Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics._
-
-For this policy: How you would know the policy works: decisions backed by current results, spend inside the budget, no stale result found late.
 
 <!-- your answer -->
 
@@ -141,7 +159,7 @@ One row per Metric record the policy governs, in the repository's own records (t
 - **stages:** the sample sizes run in order, each only after the last looked right (for example 3, then 10, then 30).
 - **call_budget:** the most calls a run may make; the run stops there.
 - **cost_estimate:** worked out before the run, so approval is for a known amount.
-- **stale_when:** the result no longer describes what it measured: the cases changed, code that the arm measures changed since its commit (name how you tell which files it measures: the whole repository, the files its component owns, or the files its module imports), it was run on uncommitted code, or the model or price behind it changed. State that these only inform: `esoi check` lists a changed case file or changed code as advice with the next action and never fails or blocks a move or commit; only a malformed row (no `git_sha`, no `cases_sha`) is a problem. Say also when a stale row is worth re-running: a decision depends on it, its cascade condition says so, or a declared expiration has passed.
+- **stale_when:** the result no longer describes what it measured: the cases changed, code that the arm measures changed since its commit (name how you tell which files it measures: the whole repository, the files its component owns, or the files its module imports), it was run on uncommitted code, or the model or price behind it changed. Say also when a stale row is worth re-running: a decision depends on it, its cascade condition says so, or a declared expiration has passed.
 
 ## 5. Link it up
 

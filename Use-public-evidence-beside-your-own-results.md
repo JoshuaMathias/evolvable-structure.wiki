@@ -3,6 +3,8 @@
 Why this exists: [Judge public evidence like a scientist](Judge-public-evidence-like-a-scientist). No model is
 called and nothing here costs money.
 
+Finding the evidence is a search like any other: do it as a small review ([knowledge search standard](Knowledge-search-standard)).
+
 ## 1. Record the evidence
 
 Keep one CSV row per reported number in `esoi/evidence.csv` (or name another file with `[evidence] file = "..."` in
@@ -63,6 +65,18 @@ A conflict is information, not an error: our cases differ from the benchmark's o
 own result still decides the selection.
 
 ## The grade, in short
+
+A grade's scope: how far the published measurements of one candidate on one measure, all rows taken together, can stand in for a
+run of our own. Every letter is defined across that whole scope (points of 10 after the caps below; `esoi evidence table` prints
+each weight):
+
+| Grade | Points | What it means for the candidate on this measure |
+|---|---|---|
+| A | 8 or more | Independent sources agree and disclose nearly their whole method: the number can rank the candidate on its own (weight 1.0). |
+| B | 6 or 7 | A sound independent source, or agreeing sources with gaps in method: it ranks the candidate with some doubt (weight 0.9). |
+| C | 4 or 5 | Useful but limited (one source, a partial method, an older or confounded run): it informs and ranks weakly (weight 0.75). |
+| D | below 4, or vendor-side only | It cannot rank anything: shown, never added to a ranking, and our own run is needed. |
+
 
 Each row earns points (source kind, independence, method disclosed, sample size, benchmark status, age, named confounds).
 The best row gives a letter; then the letter is capped (one source: B at most; no independent source: C; vendor-side only: D),

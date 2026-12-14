@@ -1,6 +1,6 @@
 # Implementation (template)
 
-> The built structure which carries out its associated solution; also known as an alternative.
+> The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 
@@ -16,7 +16,7 @@ _What's a name that distinguishes this implementation from other alternatives?_
 
 ## Description
 
-_What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
+_What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations)_
 
 <!-- your answer -->
 
@@ -29,6 +29,12 @@ _Advantages_
 ## Disadvantages
 
 _Disadvantages_
+
+<!-- your answer -->
+
+## Artifacts
+
+_What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay._
 
 <!-- your answer -->
 

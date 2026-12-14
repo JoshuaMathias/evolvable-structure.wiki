@@ -1,6 +1,6 @@
 # Intent (template)
 
-> In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
+> In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 
@@ -16,13 +16,25 @@ _What is a specific phrase which distinguishes the topic of the intent from othe
 
 ## Vision statement
 
-_What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used._
+_What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 
 ## Opportunities
 
-_What are potentials inspired by this intent?_
+_What potential or creativity is inspired by this intent?_
+
+<!-- your answer -->
+
+## Owner
+
+_Who has the intent or is currently responsible for it?_
+
+<!-- your answer -->
+
+## Background
+
+_What information about the intent's creator or current owner, could inform how this intent is specified?_
 
 <!-- your answer -->
 

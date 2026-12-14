@@ -90,6 +90,28 @@ selected arm stays. A value looser than the library default is read as the defau
 selected arm, for example "it is significant at alpha 0.05 but the solution requires alpha 0.01". `best_guess_switch = false` from
 earlier versions is still read, as an alias of `require_significance = true`; it is deprecated.
 
+### Switch at a tier that is sufficient for you, optional
+
+Higher tiers can be expensive or slow. An end user of a solution may state which tier is sufficient for switching to the best implementation, in
+the `esoi.toml` of the project that uses it (`[switching]` for every solution, `[switching.<solution id>]` for one, which overrides the project):
+
+```
+[switching.my-solution]
+sufficient_tier = "staged"    # a stage name, a tier number ("2") or "final"
+```
+
+A metric may mark a default in its own list (`sufficient=yes` on one stage, for example `staged [sample=sample | real=yes | gate=competitive | sufficient=yes]`),
+checked where the list is read; the solutions that use the metric take it, and a `sufficient_tier` the end user states always overrides it. Without either, the latest tier ever
+run decides: the best implementation is the one with the highest unexpired result at the latest tier run. An implementation that leads at an earlier tier and has no result at the
+latest one does not replace it. For example, if the old implementation A passed tiers 1 to 4 and the new B beat it on tier 1 only, callers keep A, and `esoi cascade` and `esoi leaderboard`
+report B as the challenger ("B leads A at tier 1 and is not yet measured at tier 4") and name the tier worth running on it next. B replaces A once it is run at the later tier and leads
+there, or at once when a sufficient tier at or below tier 1 is stated. The one exception protects the selected implementation: when it scored higher than the leader at an earlier tier
+they share and has not itself been run at the latest tier, it is kept until measured at that tier (an archived implementation is never kept). With a stated tier, the best implementation is decided at that tier among the implementations that
+have a result there, even when a later tier has only been run on the selected one. A later tier's results still supersede when they exist for the same
+versions of the code (the same commit, `stage_standings.same_code`) of two or more of those implementations; results at a later tier on older code do not. A tier the cascade
+does not have is an error where the setting is read. `esoi cascade` says "decided at <tier>, the tier stated as sufficient for switching", and the
+page line reads "The metric's leader at <tier>, the tier stated as sufficient for switching, is ...".
+
 A slice verdict for one circumstance (see [measure per circumstance](Measure-an-implementation-per-circumstance)) always requires
 significance, because an add-on must show its marginal value over the baseline.
 
@@ -139,23 +161,252 @@ when the metric says so (if it should not win, the metric lacks a factor).
 
 A metric that costs to run lists its stages, cheapest first, in its `cascading_conditionals` field. A stage names which
 results belong to it (`sample`, `real`), what a result must show before the next stage is worth running (`gate`,
-`min-pass-rate`), when a result expires (`max-age-days`) and any other condition (`when`):
+`min-pass-rate`) and when a result expires (`max-age-days`), all machine-read keys in one bracket:
 
 ```
-offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | max-age-days=90 | when=a person approved the spend] > whole [sample=full | real=yes]
+offline [sample=full | real=no | gate=all-pass] > staged [sample=sample | real=yes | gate=competitive | max-age-days=90] > whole [sample=full | real=yes]
 ```
+
+A conditional's own text (what it does, how its rating is defined, what passing means in words, and only the condition it is
+worth running under) is never crammed into the bracket, since prose can hold ` > `, ` | ` or `]`: see [a cascading
+conditional's fields](A-cascading-conditionals-fields) for `instruction`, `rating`, `pass` and the narrowed
+`when`, and where they are stored, shown and edited.
 
 `esoi cascade [SOLUTION]` shows, for every implementation, the result at each stage (a stage that was not run says so; it
 is never estimated), which implementation the cascade chooses, and the next stage worth running with the `esoi run` line
 that records it. Downstream users take the implementation with the highest result at the latest stage that has been run,
-unless another implementation scored higher at an earlier stage the two share and has not been run at the latest one: it
-stays chosen until it is. A result expires when the measured code or the cases changed, or when it is older than the
+unless the selected implementation scored higher at an earlier stage it shares with that leader and has not been run at the latest one: it
+is kept until measured there. Another implementation that merely led an earlier stage is reported as a challenger and chosen only once it is run at the latest stage. A result expires when the measured code or the cases changed, or when it is older than the
 stage allows; an expired result counts as not run. Rule S32 checks that the list can be read and S33 that `selected` is the
 implementation the cascade chooses.
 
 A stage with `kind=idea` and a `scale` needs no implementation: qualitative questions about an idea are answered and converted to
-a number by ratings or weights, and `scale` says where the meaning of every rating value is written. It evaluates ideas before
-anything is built; like `public` it claims no results row and needs no gate.
+a number by ratings or weights. It evaluates ideas before anything is built; like `public` it claims no results row and needs no
+gate.
+
+**No number without a defined meaning.** This holds wherever a judgement becomes a number: a tier 1 rating, an expert review's level,
+a rating in a findings file (rule S60), a public evidence grade. Nobody, an AI least of all, writes a rating as a bare number. The
+metric's `scale` states what is judged and defines every value a rating can take; each question is answered with one defined level and
+a reason, and the number is computed from the levels by their rank (0 for the worst, 1 for the best, in the scale's stated direction),
+weighted by the metric's own questions (`esoi.optimization.leaderboard.rating_scale`). A recorded rating that is a bare number, a level
+the scale does not define, or answers to other questions or weights than the metric's own, never counts.
+
+A scale is `;`-separated parts, read exactly or not at all: `construct:`, `object:`, `domain:`, `levels because:` (why this many levels),
+`direction:`, one `<value> means <meaning>` per level (optionally with a representative phrase, `<value> (<Phrase>) means <meaning>`), `n/a means <...>` for the unscored answer "the domain says too little to judge",
+`questions: <question> = <weight>, ...` with `weights because:` (or `questions: cases`, one equally weighted question per case of the
+metric's component; without either, ESOI's default questions apply: half the weight on the metric's purpose, half shared by the
+solution's problems and ideals), `areas: <Area>, ...` naming each question's rating area with `<value> for <Area> (<Phrase>) means <meaning>` for
+what a value means in that area (below), and `pass: <level>`. `default`, `metric-fit` and `specification-quality` (the root scale for any
+specification record) are named scales, and a named scale may add parts
+(`scale=default; pass: 0.75`). The `default` levels, for a "How likely would ..." question about an implementation's specification:
+
+| Level | Meaning |
+|---|---|
+| 0 | Its specification leaves out or contradicts what the question names: nothing in it would bring that about. |
+| 0.25 | Its specification touches what the question names only in part or in passing, with no mechanism for the rest. |
+| 0.5 | Its specification gives a plausible mechanism for what the question names, but a major part of it is left open. |
+| 0.75 | Its specification gives a concrete mechanism for every part of what the question names, and only details are left open. |
+| 1 | Its specification gives a concrete mechanism for every part of what the question names and shows, within the domain, why it works. |
+| n/a | Not scored: the records in the domain say too little about what the question names to judge it. |
+
+**Every rating is made from an intent's perspective.** A rater acts as the owner of an intent: by default the intent the rated record
+belongs to, which is assumed and not recorded, so an ordinary rating carries no extra data. A rating made from a parent intent's
+perspective names that intent (`perspective=`; it must be the record's own intent or one above it), and the brief opens by naming the
+intent the rater acts for, with its vision statement. Which judgement counts: a person's over an AI's, then a parent intent's
+perspective over a child's (the skill's principle 10: the perspective of a parent intent's owner can override the design choices,
+ratings or specifications of a child), then the newest.
+
+**Passing tier 1 is defined levels or a decision, never a free number.** The judgement that counts is the owner's (an AI acting as
+owner, or a person, whose rating is the owner's unless it says `role="rater"`): a person's over an AI's, and within each the newest,
+rating or choice alike, so a person's later rating undoes an AI's choice. A rater's rating and a blind rating are data the owner weighs. It passes when it is a rating with no
+answer `n/a` (that means "cannot judge yet"), no answer below the scale's `floor:` level (so a weak answer cannot hide in the average;
+a scale that passes on balance over several questions without a `floor:` is rule S32's finding, and a floor above the pass is refused),
+and the weighted answers at least the `pass:` level's position on balance; or when it is the intent owner's explicit choice,
+`esoi.tier_one_choose(cfg, metric_id, arm, reason, ...)`, a decision with its reason that claims no likelihood. A choice made over a
+counted rating that does not pass records that it overrides it, and rule S63 lists it. An idea stage with `min-pass-rate` is rule S32's
+finding. A metric's metric rates on the `metric-fit` scale: one holistic question on construct validity (the solution's purpose covered,
+resistance to being won without doing the job, cases like the ones the solution meets), four levels each describing all of it, its
+domain including the metric's recorded runs (the brief lists them, each marked current or stale), and a pass at "valid in design but not
+yet shown". Its boundaries are one test each: whether the design measures what the solution needs at all, whether it measures all of
+it and closes the ways to score well without the job, and whether runs on representative cases show it. A rating counts only against
+the anchors the scale has now; when a scale's levels are rewritten, its ratings are made again, and S63 says why a rating stopped
+counting.
+
+**A value means the same thing in every rating area, and each area says what that is for it.** When a scale's questions rate
+different areas (precision, efficiency and clarity of a specification, say), the base levels state the principle of each value: what
+0.75 represents on the scale, whatever is rated. That is what makes values comparable across areas, so they can be weighed together
+and a floor can hold for all of them. Each area then gives its own description of every value, following that principle in its own
+terms, because a description written for one area misdescribes another ("every word carries meaning" describes efficiency, not precision).
+An area's descriptions say how much of the quality is present, in the same terms at every level, so the wording rises with the value
+(few, about half, most, nearly every, every) and never switches to describing the fault. A rater reads the area's description; the brief shows the base beside it. Every value also carries a representative phrase, often
+one word (`0.75 (Sound) means ...`, `0.75 for Efficiency (Dense) means ...`), so a level is understood at a glance; the
+base phrase is neutral across areas and each area has its own. This is the standard for any metric with more than one rating: a
+scale that declares several questions declares their areas, names every base value and describes every value for every area, and a
+scale that does not is rule S32's finding (the owner, 2026-12-12: "the values are comparable across ratings. But each need
+their own description that follows the principle of what each value represents on the scale").
+
+**Every rating has a scope, and every level covers all of it.** A scale states what psychometrics asks of a rating scale before its
+levels, and each level is an anchor that describes the whole construct at that level for the object, not one facet of it, so two raters
+reading the same level picture the same overall state. A scale with no construct is refused; one missing its object, domain or
+`levels because:` is rule S32's finding.
+
+| Psychometrics expects | Where ESOI specifies it |
+|---|---|
+| Construct definition | `construct:` in the scale |
+| Object of measurement | `object:` in the scale |
+| Content domain | `domain:` in the scale, and the brief, which shows the rater exactly that evidence |
+| Anchored levels, holistic | every value with a meaning written for the whole construct, and for each rating area where the questions rate different areas; no other value accepted; `n/a` unscored |
+| Rater instructions | the brief: construct, object, domain, every level, the metric's questions with their weights and the reason for them |
+| Granularity | `levels because:`, the fewest levels that separate the implementations selection must choose between (S63 finds ties) |
+| Reliability | `tier_one.pooled_agreement`: quadratic weighted kappa with a 90 percent bootstrap interval between the owner's rating and a blind second rating of the same record (one made without seeing the owner's answers, `blind=True`), pooled over every metric that rates on the same scale, a person's blind ratings (reliability) apart from a second AI's (consistency between models, never reliability). A scale stays "reliability untested" in S63 until ten pooled comparisons with a person's blind ratings exist, and S63 lists one below 0.4. A blind rating that falls on the other side of the pass level from the owner's holds tier 1: a person's blind dissent until a person's judgement answers it, a second AI's until the owner re-rates naming it (`answering=`) or a person judges. Re-recording the same levels lifts nothing |
+| Validity | `esoi.tier_one_validity`: Spearman's rank correlation between tier 1 scores and the highest tier each implementation reached, over the implementations that ran above tier 1 (one the tier 1 gate held back would be scored by the gate itself). Below three such implementations, validity is untested and reported as such; under a gate that runs only what tier 1 passed, it is restricted to those. A metric's metric has no higher tier, so its validity is untested |
+
+**What a rating costs.** Writing a scale is a one-time cost per metric, and most metrics write none: `default` (an implementation's
+specification) and `metric-fit` (a metric's validity) are named scales a metric names, adding only its `pass:` and, where it matters,
+`floor:`. A rating costs one answer per question: ESOI's default questions are one per linked problem and ideal plus the purpose,
+`metric-fit` is one, and a metric whose levels describe a share of its cases asks one question per kind of case (`questions: case
+kinds`), not one per case. An AI rating reads a brief of a few thousand tokens. A person rates only to override, or blind for
+reliability on a few implementations, never every rating. The checks add well under a tenth of a second to `esoi check`; a gate
+decision reads results and their staleness once per state of the repository (`tiers.remembered`), so repeated decisions in one process
+take a fraction of a second.
+
+**How many levels a scale has is chosen, not fixed.** The right number is the fewest that separate the implementations the metric
+must choose between. Too few, and implementations that differ land on one level, so the rating cannot choose; too many, and the levels
+claim a precision no rater applies reliably, so the score carries noise. `default` is a starting point only. Advisory rule S63 finds the
+first case in the ratings themselves: implementations of one solution answered at the same level on every question, where a level
+needs splitting. Write a level for each distinction that would change which implementation is selected, and no more.
+
+### Standard tiers
+
+Every stage has a tier, the skill's standard for cascading conditionals (principle 10). Write it as `tier=N` or `tier=final`, or
+leave it to be inferred: an idea stage is tier 1, a free stage (`real=no`) tier 2, a later free stage on the full set tier 4 (the
+sufficient edge cases of a deterministic solution), fewer than 30 sampled cases tier 3, any other
+stage tier 4, never below the stage before it, and the last stage `final` once an earlier stage is tier 4. Several stages may share a
+tier (one, three and ten cases are all tier 3); a tier is passed when every stage of it passed. Written tiers never fall, `final`
+is the last stage, and public evidence has no tier.
+
+| Tier | What it measures | The question it answers | Stops at a failing case by default |
+|---|---|---|---|
+| 1 | The idea, before implementation: ESOI's default questions, each answered with a defined level of the scale and a reason (`scale=default`), half the weight on the metric's purpose and half shared by the solution's problems and ideals | How likely would the implementation achieve the purpose of this metric through implementing the solution? | never |
+| 2 | Free checks on the implementation: unit tests, a formal review, a syntax check, a policy | How likely is it that the implementation correctly implements its specification? | never |
+| 3 | A real case end to end, mocking nothing relevant to the purpose (a simulated user counts as real) | How likely is it that the implementation works as intended? | never |
+| 4 | 30 diverse representative cases, or sufficient edge cases when deterministic | How likely does the implementation correctly handle a diverse set of cases? | yes, while one implementation is under consideration |
+| 5+ | Whatever lies between, as needed | | never |
+| final | As objective as possible, within the solution's scope | | never |
+
+A tier's question is what its stage's result answers. Tiers 2 to 4 answer it with measured results against the stage's bar, never by
+someone writing a number; a stage that is itself a judgement (a formal review, an expert model) answers each question with a level of a
+defined scale and a reason, as tier 1 does (the expert review of Structure Quality uses four levels, each describing a whole dimension).
+
+**A tier is a quality gate.** A stage is passed when its accuracy (cases passed over cases, pooled over repeats; never the balanced
+score, which mixes in cost and time) clears an absolute bar, `gate=all-pass` or `min-pass-rate`, and
+meets every other condition its gate states: `competitive` (no other implementation has a strictly better comparable result at the
+stage) and `inherits` (the foundation's stage passed). A stage that states no absolute bar is never passed, whatever its result,
+so a cascade that should gate work writes one on every stage, the final one included (`esoi cascade` lists the stages that state
+none). An expired or stale result counts as not run. Stages that share a tier gate each other in order: a stage may run only when
+every stage before it passed. A solution that names an `authoritative_metric_id` is gated by that metric alone.
+
+**Tier 1** is the intent owner's perspective with the full specification in view. In most work an AI acts as the intent owner and
+makes the call; a person can override it. `esoi.tier_one_brief(cfg, metric_id, arm)` gives the rater the intent, the solution with
+its problems and ideals, the record rated, the questions with their weights and the scale, and the overrides people made to
+earlier AI ratings of the metric, so the AI learns from them. A rating is recorded with
+`esoi.record_tier_one(cfg, metric_id, arm, [(level, reason), ...], judge="ai" | "human", role="owner" | "rater", by=...,
+evidence=...)`, one defined level and reason per question, in `tier_one_ratings.csv` beside the results log. The rating keeps every
+answer with its level's meaning and its reason, the score they come to, and the digest of the record rated: it counts only while
+that record is unchanged. Tier 1 passes when the counted rating clears the idea stage's `min-pass-rate`, or, with none written, when
+the owner chose the implementation explicitly (every answer at the scale's top level in the `owner` role, an AI's or a person's). It is overridden only by a higher tier that
+passed: a failing result above it does not override the owner's rejection.
+
+**Whose judgement it is.** Every judgement recorded for a metric, a tier 1 rating or a correction of a case, carries the same
+provenance, so what came from a person and what came from an AI are always told apart (`esoi.optimization.leaderboard.provenance`):
+`judge` (`ai` or `human`), `role` (`owner` or `rater`), `by`, `evidence` and `date`. A person's judgement overrides an AI's and
+counts when it names who (`by`) and where their own words are (`evidence`). A program that must not take a written claim on trust,
+such as a study's policy gate, names a verifier that checks a person's evidence at its source (`[tier_one] verifier =
+"module:function"` in `esoi.toml` or `[tool.esoi.tier_one]`); only an answer of exactly `(True, ...)` accepts. A gate whose policy
+needs a person's decision, not an AI's, also sets `owner = "human"` in that table: then only a verified person's judgement in the
+owner role decides, for tier 1 (whether by explicit choice or by clearing the floor) and for case corrections alike. `owner =
+"human"` without a `verifier` is refused, since a required person's word that nobody checks would be a written claim taken on trust. A rater's judgement, AI or person, is data the owner weighs and
+decides nothing.
+`provenance.counts(rows)` says how much came from people and how much from an AI.
+
+**Stopping and who performs a stage.** `stop=failure`, `stop=failures:N` (after N failing cases), `stop=failure-if-one` or
+`stop=never` overrides the stop default. `by=ai`, `by=human`, `by=both` (the two together) or `by=either` (an AI or a person,
+whichever is available) says who performs a stage; `esoi cascade` shows it. On
+the tier 1 stage, `by=human` requires a person's decision: an AI's rating, even as owner, does not pass it, no higher result
+stands in for the person, and the metric's case corrections need a person's decision too. Like `owner = "human"`, it needs a
+`[tier_one] verifier`; without one the tiers refuse, with the reason. A recorded run (`esoi run --record`)
+follows the stop rule of the stage it is a run of; when it stops, its row is recorded with a `stopped` column and no slice or
+per-case rows, and is never a stage's result or a ranking's evidence, so its stage is not passed. `--keep-going` runs every case.
+
+Other programs read tiers through `esoi.passed_tier`, `esoi.tier_allowed` and `esoi.tier_status`
+([gate work by tier](Gate-work-by-tier)); `esoi cascade` prints each stage's tier.
+
+### Where metric recursion stops
+
+A metric is itself an implementation, and a solution may have several alternative metrics; the intent owner chooses among them
+(principle 4). A metric's metric is a `metrics.csv` row naming the metrics it evaluates in `measures_metric_ids`: its arms are
+those metric ids, its cascade is by default one tier 1 stage the intent owner rates, and those ratings say which metric fits the
+solution. It needs no command and no `solution_ids`. Where recursion stops depends on the solution:
+
+- A solution that calls a model (a recorded run of its arms called one, or an arm declares it may) has its metric checked: by a
+  metric's metric, or by a validity arm (the metric's own offline check that it tells good from bad), which is a higher tier of that
+  check.
+- A metric's metric stops at tier 1.
+- A solution that calls no model stops at a single metric, with no metric's metric.
+
+Owners and people also improve a metric through its dataset, by labelling cases and choosing which cases count. They record it in
+`case_corrections.csv` beside the component's cases, one row per correction (`case_id,field,value,judge,role,by,evidence,date`,
+the standard provenance above, so an AI's relabelling and a person's are told apart): a `field`
+(dotted for a nested one, such as `expect.eq.answer`) takes the person's `value` when the cases load, and `field=include` with
+`no` takes a case out of the metric. The labels as written stay in the case file, so the AI's labels and the people's corrections
+are both kept (`case_corrections.pairs` lists them side by side for whatever learns to label better). A person's correction counts
+under the same rule as any person's judgement; only the owner's rows apply, a rater's being kept to learn from; and
+`esoi.tier_status` lists each case taken out with whose judgement took it out. A correction names a field the case already has; one that adds a field says so with a leading `+`. The file is part of the case
+set, so a correction stales every result recorded before it; a row that fails any of this stops the run.
+Advisory rule S62 informs where the
+records depart from this default, and when the owner has not rated a metric a metric's metric names; it never fails the check.
+
+### Which changes need rescoring
+
+Which code changes make a result stale is the repository's staleness rule ([choose when a result is
+stale](Choose-when-a-result-is-stale)). A metric may narrow it: `rescore_ignores` on `metrics.csv` lists file globs
+(joined by `;`) whose changes never require rescoring that metric's results, such as notes or fixtures outside the cases. Results
+belong to a component, so a file is ignored only when every metric that runs the component ignores it, and never when it is code
+being measured: a file any implementation record of the component's solutions names, or one the `import_closure` rule counts
+for the arm. A stale
+result is rerun only when what it teaches is worth its cost (the metric run policy, `esoi run --stale --for-decision`).
+
+### Archived implementations
+
+An implementation that may have become inaccessible, or that is simply no longer a candidate, is archived rather than deleted:
+write a date and the reason in an optional `archived` column of `implementations.csv` (`2026-12-11 superseded by the index`).
+Its record and its results stay, for history. No metric run is expected of it (`esoi run --stale` skips it), the cascade and rule
+S10 never choose it, the tiers refuse it, rule S33 reports a solution whose `selected` is archived, and it is not counted among the
+implementations under consideration (which decides tier 4's stop on failure). The tiers decide per solution; the cascade's choice
+leaves out an arm name only when every record naming it is archived.
+
+### What lead a challenger needs
+
+By default the highest result at the stage the choice rests on wins, however small its lead. A stage may declare the lead a
+challenger needs instead, with three more keys in the same `[key=value | key=value]` brackets (no record field is added, and a
+stage without them behaves as before):
+
+```
+whole [sample=full | real=yes | lead=significant:0.05 | lead-on=code:margin:0.1 | tie-break=cost_usd:low,seconds:low]
+```
+
+| Key | Value | Meaning |
+|---|---|---|
+| `lead` | `any` (default), `margin:<x>`, `significant:<alpha>`, joined by `+` when all must hold | What the arm with the highest result needs over another arm to beat it. `margin:<x>` is an absolute difference in the stage's score (the balanced score, else the pass rate). `significant:<alpha>` needs a higher pass rate and a two-sided exact Fisher test on the pooled pass and fail counts below `alpha`; the counts are the sums over the arm's repeated runs of the same cases and commit, so repeats add evidence. Standard library only. |
+| `lead-on` | `<part>:<requirement>`, several joined by `,` | The same requirement scoped to a part of the cases, which must also hold. A part is a circumstance of the project (`circumstances.csv`: a filter on a case's kind, tag or any other field of a case), whose derived rows the harness already records for every run, so a part's counts are pooled the same way. An arm with no recorded rows for the part has not shown its lead there. Rule S32 reports a part that is not a circumstance of the component. |
+| `tie-break` | `<field>:<low\|high>`, several joined by `,` | Used when the leader's lead is not shown over some arms. The leader and those arms are contenders, and the one best on the first field per case wins, then the next. A field is `cost_usd`, `seconds`, `model_calls`, `tokens_in` or `tokens_out`, divided by the cases of a run; a figure the row does not record is never read as zero and sorts last. With no tie-break the selected arm stays when it is a contender (the conservative choice), else the leader is chosen. |
+| `requires` | `<component>[:<floor>[:<runs>]]`, several joined by `,` | Gates the stage on other components' recorded rows (another metric's cases, or this one's). An arm is selectable only with a counting result of each named component that has at least `runs` repeated runs and a pooled pass rate of at least `floor` (a blank floor asks for runs only). While no arm has the runs yet the requirement is skipped, so a measurement nobody has made yet blocks nobody. |
+
+The metric as a whole is judged by its deciding stage, the latest stage that has a counting result, so the requirement on that
+stage is the one that applies. One function (`stage_standings.decide`, reached through `decision_for`) makes the choice for rule
+S10, rule S33, `esoi cascade`, `esoi leaderboard` and `esoi select`, so they cannot disagree, and each says in a short phrase why the
+selected arm stands, for example `lead 25/27 vs 24/27 not significant at 0.05; b cheaper per case`. The choice is not transitive in
+general: contenders are the arms the leader has no shown lead over, not arms that tie with each other.
 
 ### Expiration
 

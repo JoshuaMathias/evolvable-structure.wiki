@@ -22,6 +22,8 @@ That mapping is also why a part becomes a sub-intent only for an opportunity (se
 | Implementation | [implementation.md](Template-Implementation) | A built alternative that carries out a solution |
 | Metric | [metric.md](Template-Metric) | How to measure the distance from an implementation to an ideal |
 
+Where the records of an intent live and how to edit them on GitHub: [Edit the records where you work](Edit-the-records-where-you-work).
+
 Each template starts with the definition, lists the questions to answer, and ends with what the type is not and what it
 connects to. The definitions of intent, evolvable, structure and the rest are in
 [from-the-skill.md](The-definitions-and-principles). The template grew out of a 2020 project board; see

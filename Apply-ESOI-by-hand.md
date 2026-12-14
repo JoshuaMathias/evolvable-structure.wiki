@@ -8,6 +8,8 @@ This guide is a short first pass through [the steps](The-ESOI-steps): section 1 
 20 to 23. It leaves out step 15 (review from other perspectives), so do that before relying on the result. When you
 have more than an hour, follow the steps themselves.
 
+Once the records are CSV files in a repository, a person can edit them as a page: see [Edit the records where you work](Edit-the-records-where-you-work).
+
 ## 1. Write the intent (about twenty minutes)
 
 Copy [intent.md](Template-Intent) and give the intent a name and a vision statement in present tense ("The

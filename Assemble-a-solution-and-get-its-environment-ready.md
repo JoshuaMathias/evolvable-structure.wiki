@@ -81,5 +81,7 @@ a virtualenv.
 You have declared needs once, next to the code, and generated everything else from them. To declare other kinds of need, see
 [the how-to](Declare-what-an-implementation-needs-from-its-environment); to look up a field, see [the reference](Requirements).
 
+To see and edit the records that describe this solution, open the `RECORDS.md` of its folder: [Edit the records where you work](Edit-the-records-where-you-work).
+
 ---
 *Generated from [docs/tutorials/get-an-assembly-ready.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/tutorials/get-an-assembly-ready.md) in the repository. Edit it there: changes made on the wiki are replaced.*

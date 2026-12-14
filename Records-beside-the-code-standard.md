@@ -11,7 +11,7 @@ a repository chooses with its own configuration. The fill-in version is [the sol
 
 Both layouts are arms of `intent-registry` and both stay available; a repository chooses in `esoi.toml` (the presence of
 `beside_code` is its choice), and `esoi select intent-registry` shows which arm the measurement favours. Neither depends on Python.
-A record reaches its code only through the `filepath` column (`path`, or `path::symbol`), never by importing or a decorator, so a
+A record reaches its code only through the code entries of the `artifacts` column (`path`, or `path::symbol`; see [artifacts](Artifacts)), never by importing or a decorator, so a
 JavaScript, TypeScript, Go or mixed repository uses either layout, and folders, READMEs and diagrams come from the records alone. What
 needs Python is optional and switches on only where the repository declares Python code (`package` in `esoi.toml`): the
 `@solution` and `@implementation` scan (`esoi records sync`), the typed `run(Interface)` call and the one-line entry check
@@ -44,11 +44,13 @@ Nothing else changes in the configuration. Without the key the library reads onl
 esoi/                          the top intent only
   intent.csv
   README.md                    generated: the whole network at a glance, with links to every folder below
+  RECORDS.md                   generated, and editable by a person: the top intent's record as a document (see "Records pages" below)
   components.csv  waivers.csv  results and other files that are not records: stay here
 mypackage/                     a solution folder (it holds code, records and a generated README)
   solutions.csv  implementations.csv  metrics.csv  problems.csv  ideals.csv     only the files it has rows for
   README.md                    generated, never edited
-  module.py                    the code the implementations name in `filepath`
+  RECORDS.md                   generated: every record of the folder as a document with links; its fields may be edited and applied
+  module.py                    the code the implementations name in `artifacts`
   area/                        a code folder below it, with its own records and README when it holds an implementation
   sub-intent-id/               a sub-intent beside its code: intent.csv, the same record files, a generated README
 ```
@@ -57,9 +59,9 @@ A folder is one of three kinds:
 
 | Kind | Marker | Holds |
 |---|---|---|
-| Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no solution row once the records are placed. |
+| Top intent folder | `intent.csv`, in the structure folder | The top intent's record and the files that are not records (components, waivers, results). It holds no problem, ideal, solution, implementation or metric file once the records are placed: those rows are in the folders beside the code that the top intent owns (the package folder, for the root solutions), and `esoi records where ID` names the file of any record. |
 | Solution folder | any of the five record files, no `intent.csv` | The records of the solutions whose code it holds, and a generated README. Its rows belong to the nearest folder above it that has an `intent.csv`, else the top intent. |
-| Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's implementation it arises from, its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
+| Sub-intent folder | `intent.csv` | A sub-intent: its own record, its `implements` naming the parent intent's solution it implements (it carries that implementation's description, advantages and disadvantages), its record files and a generated README. Its folder is named by its `intent_id`. A folder below it that has no `intent.csv` is a solution folder of that sub-intent. |
 
 A folder with no record file and no `intent.csv` is just code and is not read as records.
 
@@ -70,7 +72,7 @@ Each record lives once, in one folder. `esoi records place` (a dry run without `
 
 | Record | Lives in |
 |---|---|
-| Implementation | The listed folder at or above the folder of the file its `filepath` names, the nearest one. |
+| Implementation | The listed folder at or above the folder of the first code file its `artifacts` name, the nearest one. |
 | Solution | The lowest listed folder that holds the code of all its implementations. One code folder: that folder. Code in two folders: the folder above both. So its spec and its code are in the same folder or one link apart. |
 | Metric | With its solutions: the lowest listed folder that holds them all. |
 | Problem | With its solutions, likewise. |
@@ -82,10 +84,10 @@ move that would change the owner. An id is unique across the whole tree, so a li
 
 ## Forms of implementation
 
-What an implementation record's `filepath` points to says which form it takes (no new field; `description` and `uses_solution_ids`
+What a code entry of an implementation's `artifacts` points to says which form it takes (no new field; `description` and `uses_solution_ids`
 say the rest):
 
-| Form | `filepath` points to | Example |
+| Form | the code entry points to | Example |
 |---|---|---|
 | Code | A source file in any language: a declared class or function, optionally `path::symbol` | `src/greet/greet.ts`, `mypackage/recall/store.py::LocalStore` |
 | Reference | A registry file that lists the files, services or practices that implement the solution: a CSV whose `filepath`, `path`, `paths`, `file` or `files` column holds repository paths (`;` separated), or a markdown or text file whose relative links name them | `mypackage/registry/hub_integrations.csv` |
@@ -106,7 +108,15 @@ selected implementation and links to every folder; a program that wants one tabl
 spec index (`esoi spec index`), not a CSV file.
 
 `esoi readmes` (also `esoi check --write-docs`) writes `README.md` in the top intent folder, in every sub-intent folder and in every
-solution folder. Rule S8 reports a page that is out of date. A page is never edited: edit the records and generate again.
+solution folder. Rule S8 reports a page that is out of date. A README is never edited: edit the records and generate again.
+
+## Records pages
+
+Every folder that holds records also gets `RECORDS.md`: all of its records as one document, each field written `**Name**: text`, every id
+that names another record a link to its section, so a person reads and navigates the tree on GitHub. Unlike a README it may be edited: change
+a field on the page, run `esoi records apply`, and the CSV file changes in that cell only. `esoi check --write-docs` regenerates the pages
+the records changed and never over an unapplied edit. The format, the commands and the findings are in [the records page reference](The-records-page);
+the steps are in [Edit records on a page](Edit-records-on-a-page). To find one record without a page, `esoi records where ID` names its file and row.
 
 ## Arms whose code lives in an `impls` folder
 

@@ -13,7 +13,7 @@ enforce it are a reference.
   folder that holds it: <!-- path -->.
 - **Sub-intents**: a subfolder named by its `intent_id`, with its own `intent.csv`, only where it brings insights on
   opportunities that do not emerge directly from the parent intent or the solution it implements. It arises as an
-  implementation of a solution in the parent intent and says which in `implements`.
+  implementation of a solution in the parent intent and names that solution in `implements`.
 - **Solutions** are recorded in the intent they serve; an implementation that builds on solutions of other intents lists
   them in `uses_solution_ids`.
 - **Folders** are how this layout carries intents: it is the selected implementation of the `intent-registry` solution,
@@ -51,44 +51,64 @@ Generated from the intent template by `esoi template sync`; the records in the s
 folder carry exactly these columns (a `Specify:` field is required, an interface field is optional and
 meant for a solution that is technology).
 
-**Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as an organization.
+**Intent**: In ESOI, intents are meaningful containers of a set of specifications. For human understanding, they serve as a personal category of interest or relate to a tangible container such as a project or organization.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What is a specific phrase which distinguishes the topic of the intent from other intents? |
-| `vision_statement` | yes | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. |
-| `opportunities` | yes | What are potentials inspired by this intent? |
-| `solution_coherence` | yes | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
+| `vision_statement` | yes | What is this intent manifesting in present tense? e.g. "I am ..." or "The world is ..." Any subject and verb can be used. (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
+| `opportunities` | no | What potential or creativity is inspired by this intent? |
+| `owner` | no | Who has the intent or is currently responsible for it? |
+| `background` | no | What information about the intent's creator or current owner, could inform how this intent is specified? |
+| `solution_coherence` | no | What is a paragraph which describes how all the intent's solutions fit together to accomplish the intent's vision statement? |
 | `solution_diagram` | no | How are solutions connected in the intent's implementation, what is transferred in each edge, and in what direction? |
 
 What it is not: A general category like "parenting" or "career." An intent is also not an organization itself, rather the container of specification that clarifies why the organization exists (as a solution and implementation within an intent). In this example, different versions of the same organization can be documented as separate alternative implementations.
 
-**Problem**: A description of what motivated the intent. A challenge, difficulty, or description of how an ideal is not reached.
+**Problem**: A current state, challenge, difficulty, or description of how an ideal is not reached. Exists to answer: What problems motivated the intent to change from the current state, or what problems emerge from the intent's design choices? (Challenges inherent to the intent which motivate solutions, avoiding problems that depend on how a solution is implemented)
 
 | Column | Required | Question |
 |---|---|---|
-| `problem` | yes | What is the problem? |
-| `who_has_it` | yes | Who or what type of person has the problem? |
-| `why_it_matters` | yes | Why does this problem matter? |
-| `why_hard` | yes | Why is the problem hard to resolve? |
-| `existing_attempts` | yes | What solutions or workarounds already attempt to address the problem? |
+| `name` | no | What's a phrase that would remind you of this problem? |
+| `description` | yes | What is the problem? (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
+| `who_has_it` | yes | Who or what has the problem? |
+| `significance` | yes | Why does this problem matter and what is the size or degree of impact? |
+| `impediment` | no | Why was the problem not already resolved? |
+| `constraints` | no | What do solutions to this problem have to satisfy? |
+| `workarounds` | no | What solutions or workarounds already attempt to address the problem? |
 
 What it is not: A decision, task, recommendation, or component, but all of these can *have* problems.
 
-Connects to: Ideals that oppose at least one aspect of the problem, Solutions that would solve at least one aspect of the problem
+Connects to: Ideals that oppose at least one aspect of the problem Solutions that would solve at least one aspect of the problem
 
-**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent.
+**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
+
+| Column | Required | Question |
+|---|---|---|
+| `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
+| `principle` | yes | What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
+| `state_description` | yes | Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience. |
+| `hints_of_measurement` | yes | How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal. |
+
+What it is not: A practical metric or solution, or technology.
+
+Connects to: Problems the ideal opposes Solutions that work towards the ideal
+
+**Solution**: A strategic definition of how one or more problems can be addressed to fulfill the intent. Exists to answer: What solutions to the intent's problems inspired the intent and create a path from problems to ideals?
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that describes the type of solution it is? |
 | `description` | yes | What is the solution's unique value proposition, which justifies its existence? (Consider how it differs from other solutions, without explicitly stating anything about other solutions) |
 | `purpose` | yes | An inspiring sentence which clarifies the niche of utility that the solution serves without enumerating use cases. Start with a verb and name who or what it serves where relevant. |
-| `approach` | yes | An inspiring sentence which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded like a responsibility). |
+| `approach` | yes | An inspiring sentence and normative principle which clarifies how the solution solves problems, which applies to every implementation. This is also the solution's human-readable strategy statement. Start with a verb and name no actor (worded in command form like a responsibility). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides. For an approach, it helps to limit it to one sentence, with careful sentence structure and word choice that summarize the strategy in one coherent flow.) |
+| `application_question` | no | What question would prompt the user to choose an implementation of the solution's approach? (e.g. "What is your unifying technique?") The question should be direct, simple and unique to the particular solution, not a research question. This is how humans interacting with ESOI specify their choices and their uncertainties open to experimentation. Consider the purpose and approach fields. |
+| `application_answer` | no | Application Answer |
+| `certainty` | no | Certainty |
 | `out_of_scope` | no | What type of use cases is the solution intentionally avoiding, which exclusions aren't otherwise apparent or typical? (Don't explicitly name other solutions that aren't in scope) |
-| `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value of one or more metrics, which doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
+| `measures_of_success` | yes | What would indicate the solution is successful? Measure every aspect of the approach, and move towards all ideals this solution's scope can address. Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. It also represents the ideal measurement for this solution, which may or may not match exactly to metric solutions. |
+| `milestones` | yes | What are the solution's priorities in order? Every solution specifies at least one. Each milestone is a value or tier of one or more metrics; this doesn't have to be the authoritative metric directly but it should relate to it. End condition (optional): Condition for the milestone to no longer be a priority (date or other circumstance), at which point it's archived. Met: Whether the milestone has been reached, and when. Target completion time (optional): Planned completion date and time (which other dependent milestones may rely on). May be a date or a specific minute of a date where precision is needed. |
 | `knowledge` | no | What knowledge informs the solution's definition or implementations? This can be a list of many items, including chosen assumptions, best guesses, evidence, theories, or perspectives which inform the solution or its implementations. |
-| `measures_of_success` | yes | What would indicate the solution is successful? Note: These are metric solutions, with specific fields defined there. However, humans using ESOI may specify this in natural language, which AI can then translate into fully specified metrics. |
 | `tags` | no | What classifications may be necessary to avoid risk? Risk Addressed: Every tag should name what risk it mitigates, which are linked problems, whether from the same intent as the solution or from other intents (such as R1-R4 below which are problems defined for ESOI). Tags are not problems themselves; they help mitigate structural problems such as through tagging topics or types of technology used. Note: Possible risks (structural problems): R1 (duplication): Adding a new solution that duplicates an existing one. R2 (opportunity): Not leveraging the benefits of an existing solution, such as partial overlap of purpose. R3 (dependency): Not being aware of solutions that need to change definition or implementation due to something else changing. R4 (mistake): Using a solution when it should not be for the particular use case. |
 | `parameters` | no | Parameters |
 | `inputs` | no | Inputs |
@@ -98,41 +118,29 @@ Connects to: Ideals that oppose at least one aspect of the problem, Solutions th
 
 What it is not: Fully functional code or solution, but it can be an abstract class, template, or routing which a separate structure solution network defines.
 
-Connects to: Implementations that build what the solution defines, Metrics that define and implement the solution's measures of success, Problems the solution addresses.
+Connects to: Implementations that build what the solution defines Metrics that define and implement the solution's measures of success *Limitations* edge field (optional): What about the solution's measures of success is not measured by the metric? Problems the solution addresses Ideals the solution works towards *Limitations* edge field (optional): What about the ideal is not within the solution's scope of measurement?
 
-**Implementation**: The built structure which carries out its associated solution; also known as an alternative.
+**Implementation**: The built structure which carries out its associated solution; also known as an alternative. Exists to answer: What are alternative implementations of the solution?
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that distinguishes this implementation from other alternatives? |
-| `description` | yes | What is the implementation's unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations) |
+| `description` | yes | What are the implementation's design choices and unique value proposition, to achieve the purpose of its solution? (Consider how it differs from other existing or potential alternatives, without explicitly stating anything about other implementations) |
 | `advantages` | yes | Advantages |
 | `disadvantages` | yes | Disadvantages |
+| `artifacts` | no | What are references to the implementation's tangible existence in the real world? Note: Only optional when the implementation is at the idea consideration phase only or for the human writing of specifications. It is not always technical, however, such as a writing technique applied to different parts of an essay. |
 | `dependencies` | no | Solutions that the implementation uses. Note: Ideally the ESOI framework used enables automatic dependency awareness. |
 
 What it is not: What end users of the relevant solution directly interact with. The solution provides an interface on top of the implementation. A structure solution defines how solutions will define interfaces.
 
-**Ideal**: A definition of the future state implied by the intent, in a particular dimension or aspect.
-
-| Column | Required | Question |
-|---|---|---|
-| `name` | yes | What's a combined noun with adjective that represents the ideal's direction of interest? |
-| `principle` | yes | What does this ideal ask for? |
-| `state_description` | yes | Describe what it would be like to experience this ideal. |
-| `hints_of_measurement` | yes | How would you know this ideal is reached? |
-
-What it is not: A practical metric or solution, or technology.
-
-Connects to: Problems the ideal opposes.
-
-**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions). For metrics that cost resources to run, it's recommended to define cascading conditionals.
+**Metric**: A practical way to measure the distance between the implementations of a solution and an ideal which the solution was defined to achieve. Alternative implementations are compared via metrics. Consequently, every solution has only one authoritative metric, which can be a combination of multiple metrics or factors with weights that reflect the solution's ideals and purpose. Exists to answer: What metrics ensure that all decision-making factors are taken into account when choosing the best implementation of the solution? Note: Metrics can also be solutions, as metrics themselves may be refined over time with alternative implementations (including dataset versions); the name and purpose fields are the same as solution's fields. For metrics that cost resources to run, it's recommended to define cascading conditionals.
 
 | Column | Required | Question |
 |---|---|---|
 | `name` | yes | What's a name that clarifies what is being measured? |
-| `purpose` | yes | A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. |
+| `purpose` | yes | A statement of what the metric ensures, specifically and comprehensively yet simply stated. This statement does not need to enumerate its current implementation, rather it encapsulates an intention to measure. (When a metric is a solution, this is its solution purpose field) (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.) |
 | `record` | yes | What is recorded as the metric to compare implementations? |
-| `disadvantages` | no | What can the metric not see, or what could it reward wrongly? |
+| `limitations` | no | What can the metric not see, or what could it reward wrongly? |
 | `cascading_conditionals` | no | If specified, this ordered list is used when running the authoritative metric and cheaper or prioritized metrics are earlier in the list to determine whether it's worth running subsequent metrics. Each item (conditional) in the list defines (1) the parameters of one of the solution's metrics (e.g. scale, or simulation vs real) and (2) the required value of the metric in order to move onto the next conditional, and optionally (3) other conditions required before it's worth running the metric for that stage of the list. If the metrics are reused with the same parameters across conditionals (each conditional may combine multiple metrics), then this metric is not rerun when executing the subsequent conditional. |
 | `expiration` | no | When do metrics need to be rerun? Never by default, and ESOI projects can have a default which individual metrics can override. |
 

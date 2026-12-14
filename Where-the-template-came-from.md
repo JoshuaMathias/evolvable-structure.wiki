@@ -15,7 +15,7 @@ card in a Documentation list, so the structure documents itself.
 
 | Board list | Its rule on the board | ESOI today |
 |---|---|---|
-| Problems to Solve | A card per problem: why it matters, why it is hard, what workarounds exist | [Problem](Template-Problem), which kept those questions and added what it is and who has it |
+| Problems to Solve | A card per problem: why it matters, why it is hard, what workarounds exist | [Problem](Template-Problem), whose Significance, Impediment and Workarounds kept those questions and which added what it is, who has it and what solutions must satisfy |
 | Ideals | "Ideals are requirements"; each says "How to know this ideal is reached", preferably with a threshold | [Ideal](Template-Ideal), whose Hints of Measurement carry the same question |
 | Solution Definitions | What a part must do, its goals, knowledge and measures of success; a software version adds parameters, inputs, outputs and effects | [Solution](Template-Solution), with the same fields and interface |
 | Possible Implementations | "Every implementation has only one definition, while a definition could have many implementations which are mutually exclusive alternatives" | [Implementation](Template-Implementation): description, advantages, disadvantages |

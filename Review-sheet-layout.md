@@ -7,11 +7,13 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | Column | Kind |
 |---|---|
 | `problem_id` | key |
-| `problem` | generated |
+| `name` | generated |
+| `description` | generated |
 | `who_has_it` | generated |
-| `why_it_matters` | generated |
-| `why_hard` | generated |
-| `existing_attempts` | generated |
+| `significance` | generated |
+| `impediment` | generated |
+| `constraints` | generated |
+| `workarounds` | generated |
 | `solution_ids` | generated |
 | `ideal_ids` | generated |
 | `component_ids` | generated |
@@ -30,10 +32,13 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `description` | generated |
 | `purpose` | generated |
 | `approach` | generated |
+| `application_question` | generated |
+| `application_answer` | generated |
+| `certainty` | generated |
 | `out_of_scope` | generated |
+| `measures_of_success` | generated |
 | `milestones` | generated |
 | `knowledge` | generated |
-| `measures_of_success` | generated |
 | `tags` | generated |
 | `parameters` | generated |
 | `inputs` | generated |
@@ -67,6 +72,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `description` | generated |
 | `advantages` | generated |
 | `disadvantages` | generated |
+| `artifacts` | generated |
 | `kind` | generated |
 | `selected` | generated |
 | `latest_result` | generated |
@@ -105,7 +111,7 @@ One spreadsheet tab per intent type, so a person can review problems, ideals, so
 | `name` | generated |
 | `purpose` | generated |
 | `record` | generated |
-| `disadvantages` | generated |
+| `limitations` | generated |
 | `cascading_conditionals` | generated |
 | `expiration` | generated |
 | `solution_ids` | generated |

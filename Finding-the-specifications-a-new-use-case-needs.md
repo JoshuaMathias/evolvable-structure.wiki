@@ -58,7 +58,7 @@ esoi spec show prob-winner-not-adopted --tier 2                   # one record, 
 esoi spec index --out spec_index.json                             # the JSON a consuming system reads
 ```
 
-In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` is the lexical first stage of the solution `spec-search`, whose arms
+In code, `esoi.understanding.spec_search.spec_index.build(config)` returns the index and `find_specs(index, text, k, expand)` is the ranking by words that the solution `spec-search` begins from. That ranking is the solution `word-ranking`, whose arms
 `weighted-tfidf` and `term-overlap` the metric `metric-spec-index-recall` compares: field-weighted TF-IDF (the better) and plain
 term overlap (the baseline).
 
@@ -67,6 +67,9 @@ term overlap (the baseline).
 Its cases are plain-words requests written against this repository's own records, so it shows that weighting and fields help
 over bare overlap and that the scan is cheap; it does not show recall on a stranger's vocabulary. The pipeline above is why
 that is acceptable: a miss at stage 1 is what stage 2 is for. A consumer should measure the whole pipeline on its own requests.
+
+Finding the records is half of it. When a matter concerns several solutions, each one is given its own pass with a prompt its
+network of records forms: [give each solution its own consideration](Give-each-solution-its-own-consideration).
 
 ---
 *Generated from [docs/explanation/finding-specifications.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/explanation/finding-specifications.md) in the repository. Edit it there: changes made on the wiki are replaced.*

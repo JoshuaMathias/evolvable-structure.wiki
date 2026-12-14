@@ -31,6 +31,8 @@ Steps for a task you already know you want to do.
 - [Install the skill](Install-the-skill): give an AI agent the principles.
 - [Search records and items together](Search-records-and-items-together)
 - [Use public evidence](Use-public-evidence-beside-your-own-results)
+- [Search like a small review](Search-like-a-small-review): the question and protocol first, counted screening, graded items, the decision per candidate, what it changed, and a refresh date; sized to the decision.
+- [Run an experiment](Run-an-experiment): scope the exploration, run investigations inside it, record what was learned and what it changed.
 - [Declare a solution's interface and call it with one function](Declare-a-solutions-interface-and-call-it-with-one-function): kind, entry, example, `run(id, input)`, the outcomes, the opt-in checks.
 - [Assemble the parts of a program by name](Assemble-the-parts-of-a-program-by-name): resolve, build in dependency order, fail early.
 - [Adopt a solution from a library](Adopt-a-solution-from-a-library): refer to a library's solution instead of copying its records (rule S53).
@@ -44,11 +46,15 @@ Steps for a task you already know you want to do.
 - [Keep a metric's value before and after a piece of work](Keep-a-metrics-value-before-and-after-a-piece-of-work): find the slice of the specification, read the metric twice, keep the rows.
 - [Fit public benchmarks into one generic metric](Fit-public-benchmarks-into-one-generic-metric): define the metric by what matters, add one adapter per benchmark, fix each share before scoring, reuse public results for public arms.
 - [Write a cascade that stays one number](Write-a-cascade-that-stays-one-number): one balanced score at every stage, kinds of cases as case sources, floors marked, then `esoi check --findings`.
+- [Learn from a correction](Learn-from-a-correction): keep the before and after of an owner's change, name examples, and show both to the next writer.
 - [Measure an implementation per circumstance](Measure-an-implementation-per-circumstance): circumstances, variants, slice rows, and how to read a slice verdict as a proposal.
 - [Keep records beside the code](Keep-records-beside-the-code): put each solution's records in the folder that holds its code, with a generated README in each.
+- [Run the check in continuous integration](Run-the-check-in-continuous-integration-an-example): an example workflow to copy if you want the tests, the check and the hygiene scan on every push.
 - [Generate the README of every intent folder](Generate-the-README-of-every-intent-folder): write a page per intent folder that shows what it is, how its parts fit and where to go next.
 - [Write problems and ideals that hold up](Write-problems-and-ideals-that-hold-up): a problem true today in plain words, an ideal as the state you want and not a solution; rules S51 and S52.
 - [Admit a technology that does not fit the structure](Admit-a-technology-that-does-not-fit-the-structure): the decision steps, what a specification change may touch, three worked examples, `esoi admit`.
+- [Edit records on a page](Edit-records-on-a-page): find a record by id, change a field in `RECORDS.md` on GitHub or in an editor, apply it, settle a conflict, add a record.
+- [Keep an intent's records in step with a remote copy](Keep-an-intents-records-in-step-with-a-remote-copy): write an adapter, configure it, check the status, pull, push and sync.
 - [Generate the wiki from the docs](Generate-the-wiki-from-the-docs): check the four categories and publish a wiki that cannot drift.
 
 ## Explanation
@@ -63,6 +69,8 @@ Why it is built this way. Start with the idea, then the pieces.
 - [Intents and the five specification types](Intents-and-the-five-specification-types): an intent as the container; problems, ideals,
   solutions, implementations and metrics.
 - [How the records connect](How-the-records-connect)
+- [ESOI in Quest](ESOI-in-Quest): how a quest maps to an intent, why tasks stay in Quest, and how the two are kept in step.
+- [Edit the records where you work](Edit-the-records-where-you-work): where the records are, editing `RECORDS.md` on GitHub, what `esoi records apply` and `esoi check` then do, and keeping a copy in another system in step.
 - [A problem says what is true; an ideal says the state you want](A-problem-says-what-is-true-an-ideal-says-the-state-you-want): no overstated absolutes or strawmen in problems; absolutes belong in ideals, which describe a state, never a means.
 - [Intents and sub-intents](Intents-and-sub-intents): the hierarchy, and the legacy two-level layout.
 - [When to create a sub-intent](When-to-create-a-sub-intent)
@@ -97,6 +105,7 @@ Why it is built this way. Start with the idea, then the pieces.
 Facts to look up.
 
 - [Requirements: every kind, its fields, and the commands](Requirements): includes `esoi install`.
+- [The skill text API](The-skill-text-API): `esoi.skill_text` and `esoi.skill_dir`, the packaged skill read from Python.
 - [The lock: file, API, command line and exit codes](The-lock): `esoi lock`, `esoi.runtime.implementation_selection.lock`, the status plan.
 - [Scope the role of a solution](Scope-the-role-of-a-solution): purpose, exclusions and who owns them, delegation, the change driver of a container; rules S48 and S49.
 - [A solution holds alternatives of one job](A-solution-holds-alternatives-that-do-the-same-job): read the implementation list for purpose and specificity; split by purpose.
@@ -104,7 +113,15 @@ Facts to look up.
 - [Names and ids](Names-and-ids): the name leads every generated output, the id is the handle; rule S46.
 - [`esoi attest`](esoi-attest): a recorded, reasoned attestation that an arm's changed code did not move its result.
 - [Component documents](Component-documents): the `documents` column of components.csv, whose document a file is, rule S1 for it.
+- [Knowledge search standard](Knowledge-search-standard): one research standard: every knowledge search as a small systematic review, and trials, observations and interviews, in three sizes; the record format (`investigations.csv`, `investigation_items.csv`) and the worked example.
+- [Experiments in ESOI](Experiments-in-ESOI): an experiment as a record of an intent's current focused exploration: it directs attention, fixes choices for a trial period, ends in a reevaluation; the fields, how several coexist, how an AI uses it, what to check in a consumer application's own experiment feature.
+- [A cascading conditional's fields](A-cascading-conditionals-fields): the template's three parts (the metric's parameters, the value required to move on, other conditions), which field is a setting and which is text, where each is stored, and how it is shown and edited on a RECORDS.md page.
 - [Records beside the code](Records-beside-the-code-standard): the layout, the folder kinds, where each record lives, what is generated and what is measured.
+- [The records page](The-records-page): `RECORDS.md`, the format of a field, link and new record, the hidden comment, the commands `esoi records where|show|set|edit|pages|apply` and what `esoi check` reports.
+- [Artifacts](Artifacts): the one field that says where an implementation exists: code, folder, URL, command or words, with an optional note, and what reads each.
+- [Field examples](Field-examples): for each field of a problem, an ideal and a solution, the template's prompt and the author's confirmed example, quoted from the records.
+- [Milestones and tasks](Milestones-and-tasks): the structured milestones of a solution, `esoi next`, `esoi milestones migrate`, the milestone id a task in another system carries, the check S66.
+- [Remote sync](Remote-sync): `esoi remote`, the `[remote]` table, the adapter contract, the state file and the merge rules.
 - [The README of an intent folder](The-README-of-an-intent-folder-standard): the layout every generated page follows, and how it is measured.
 - [Docs commands](Docs-commands): `esoi docs check` and `esoi docs wiki`.
 - [All templates](Templates): what each one is for.

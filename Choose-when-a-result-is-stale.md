@@ -35,10 +35,16 @@ One limit to know: a module that an arm loads only by a name computed at run tim
 either narrow rule. An arm that does this (a plugin loader, an implementation chosen from the records) is best served by
 `staleness_rule = "repo_wide"` until the loader's targets are listed in the component that owns the arm.
 
+## Let a metric say which changes need no rescoring
+
+A metric may name, in `rescore_ignores` on `metrics.csv`, the file globs (joined by `;`) whose changes never require rescoring its
+results, for example `pkg/prompts/*.md` when only the prompt's comments live there. Under any rule, a changed file matching one of
+the globs of a metric whose command runs the component is not counted; every other change counts as the rule says.
+
 ## Make the narrow rules pay off
 
 - Give every component of `components.csv` its path globs and its `solutions`, and keep each measured solution's implementation row's
-  `filepath` current; the rules read nothing else.
+  `artifacts` current; the rules read nothing else.
 - A file in the code paths that no component owns counts for every arm. Add it to a component to say whom it belongs to.
 - A data file the code reads at run time (a prompt, a table) is not found by the import scan; it is judged by ownership, so list it in
   the component that reads it.
@@ -49,10 +55,18 @@ either narrow rule. An arm that does this (a plugin loader, an implementation ch
 
 Nothing, until it is worth acting on. `esoi run --stale` reports it as measured code changed and re-runs only a selected arm that was
 never measured, a selected arm whose declared expiration has passed, the selected arms a pending decision or release depends on
-(`--for-decision`), or arms you name (`--include component/impl`). `--all` re-runs every stale arm. `esoi check` gives every staleness fact as
-advice and never fails on it: a changed case file ("recorded on other cases"), changed measured code, a row recorded on uncommitted
-code, circumstances changed since the slice rows were derived. Each line names the reason and the next action
-(`esoi run <component> --impl <arm> --record` when a decision depends on it), and `esoi check --findings` lists them. So editing a case file
+(`--for-decision`), or arms you name (`--include component/impl`). `--all` re-runs every stale arm. `esoi check` never fails on a staleness fact
+(a changed case file, "recorded on other cases"; changed measured code; a row recorded on uncommitted code; circumstances changed since
+the slice rows were derived). Whether one is a to do depends on the situation:
+
+| Situation | What `esoi check` prints |
+|---|---|
+| The result's metric (or the project's `[expiration] default`) declares an expiration and it has passed | a to do (`S20 ...: its metric declares an expiration of N days ...`), even when the code is unchanged |
+| A decision or release depends on the results and you say so with `esoi check --for-decision` | a to do for each stale selected result, naming the re-run command |
+| Anything else (the default: expiration is never) | one line outside the to-do count, such as `info: 21 recorded result(s) describe older code; esoi run --stale --plan lists them` |
+
+`esoi check --findings` and `--strict` list every stale result in full under that line, each with its reason and the next action
+(`esoi run <component> --impl <arm> --record` when a decision depends on it). So editing a case file
 never blocks a move, a commit or the check. A malformed row stays a problem: one with no `git_sha` (it cannot say what it measured),
 one with no `cases_sha` (S16), or an unreadable `circumstances.csv`. No commit hook and no CI step runs metrics.
 

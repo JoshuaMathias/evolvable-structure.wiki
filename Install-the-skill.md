@@ -28,13 +28,19 @@ For one project, run the same line from its root with `./.claude/skills/evolvabl
 ## 3. The `esoi` command
 
 ```bash
-pip install "esoi @ git+https://github.com/JoshuaMathias/evolvable-structure.git#subdirectory=implementations/python"
+pip install esoi
 esoi skill install                      # into ~/.claude/skills/evolvable-structure
 esoi skill install --project PATH       # into PATH/.claude/skills/evolvable-structure
 esoi skill install --dest DIR           # into DIR/evolvable-structure, for an agent with another skills folder
 ```
 
 The command installs the copy bundled in the package. It stops if a different skill is already there; `--force` replaces it.
+
+## 4. From Python (no skills folder)
+
+A program that hands the skill to an agent reads it from the installed package: `esoi.skill_text()` returns `SKILL.md` of the
+`evolvable-structure` skill and `esoi.skill_dir()` the folder holding it and the files it points to (both take a skill name and raise
+`SkillError` when the package carries no such skill). See [the skill text API](The-skill-text-API).
 
 ## Other agents
 

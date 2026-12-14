@@ -1,6 +1,6 @@
 # Ideal (template)
 
-> A definition of the future state implied by the intent, in a particular dimension or aspect.
+> A definition of the future state implied by the intent, in a particular dimension or aspect. Ideals describe preferences which solutions are expected to apply. Exists to answer: What ideals represent the intended future state?
 
 Copy this file once per record. Answer every question; leave none empty. Give the record a short stable id (a few lowercase words joined by hyphens) so other records can link to it.
 
@@ -16,19 +16,19 @@ _What's a combined noun with adjective that represents the ideal's direction of 
 
 ## Principle
 
-_What does this ideal ask for?_
+_What foundational assumed truth or value does this ideal establish? This is a descriptive principle (not a command). (One-liner: it is shown next to the name wherever records are listed. It is not always one sentence nor always more than one, as a mission or vision statement is sometimes more than one sentence; the specification quality metric decides.)_
 
 <!-- your answer -->
 
 ## State description
 
-_Describe what it would be like to experience this ideal._
+_Use descriptive language to capture what the intent owner notices once the ideal is reached, with their feelings implied by word choice so the reader can step inside the experience._
 
 <!-- your answer -->
 
 ## Hints of measurement
 
-_How would you know this ideal is reached?_
+_How would you know this ideal is reached? Note: These inform metrics of solutions, but a solution's scope does not necessarily fulfill everything within the scope of the ideal._
 
 <!-- your answer -->
 
@@ -38,7 +38,7 @@ A practical metric or solution, or technology.
 
 ## Connects to
 
-Problems the ideal opposes.
+Problems the ideal opposes Solutions that work towards the ideal
 
 ---
 *Generated from [docs/reference/templates/ideal.md](https://github.com/JoshuaMathias/evolvable-structure/blob/main/docs/reference/templates/ideal.md) in the repository. Edit it there: changes made on the wiki are replaced.*
